@@ -94,6 +94,10 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
 
 **Replace the CV:** overwrite `files/Tahira_Kalsoom_CV.pdf` (keep the same name).
 
+**No phone number anywhere (Tahira's request, Dec 2026):** it was removed from the homepage and Resume contact
+boxes (now 3 across: Email, LinkedIn, Location, class `contact-grid-3`), the Resume header line, and the CV PDF.
+If she sends a new CV, check it doesn't contain her phone number before publishing it.
+
 **Edit chart data:** `assets/js/research-chart.js`.
 
 **3D models:** Sketchfab viewers are not embedded directly. Each is a `<div class="embed-3d" data-src="…/embed">`

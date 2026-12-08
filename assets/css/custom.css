@@ -668,3 +668,8 @@ body.lightbox-open .back-to-top { display: none; }
 /* Menu numbers removed (Dec 2026): keep "Work ⌄" level with the other links */
 .nav-dropdown { display: flex; align-items: center; }
 .site-header nav .nav-link { align-items: center; }
+
+/* Contact boxes: 3 across (phone number removed Dec 2026) */
+@media (min-width: 640px) {
+    .contact-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
