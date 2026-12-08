@@ -188,19 +188,44 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ---------- 3. 3D models (click to load) ----------
-    document.querySelectorAll('.embed-3d').forEach(function (wrap) {
+    // ---------- 3. 3D models ----------
+    // The picture shows first. The Sketchfab viewer starts loading quietly in the background
+    // as soon as the reader scrolls near it, hidden under the picture, so it's ready when they
+    // click "View in 3D". If it isn't ready yet, a "Loading 3D model…" message shows instead.
+    function prepare3d(wrap) {
+        if (wrap.querySelector('iframe')) { return wrap.querySelector('iframe'); }
+        var frame = document.createElement('iframe');
+        frame.src = wrap.getAttribute('data-src') + '?autostart=1&ui_hint=0';
+        frame.title = wrap.getAttribute('data-title') || 'Interactive 3D model';
+        frame.setAttribute('allow', 'autoplay; fullscreen; xr-spatial-tracking');
+        frame.setAttribute('allowfullscreen', '');
+        frame.className = 'embed-3d-frame';
+        frame.setAttribute('tabindex', '-1');
+        frame.addEventListener('load', function () { wrap.classList.add('is-ready'); });
+        wrap.insertBefore(frame, wrap.firstChild);
+        return frame;
+    }
+    var wraps3d = document.querySelectorAll('.embed-3d');
+    if ('IntersectionObserver' in window) {
+        var near = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) { prepare3d(entry.target); near.unobserve(entry.target); }
+            });
+        }, { rootMargin: '800px 0px' });
+        wraps3d.forEach(function (w) { near.observe(w); });
+    }
+    wraps3d.forEach(function (wrap) {
         var button = wrap.querySelector('.embed-3d-button');
         if (!button) { return; }
+        var loading = document.createElement('span');
+        loading.className = 'embed-3d-loading';
+        loading.setAttribute('role', 'status');
+        loading.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Loading 3D model…';
+        wrap.appendChild(loading);
         button.addEventListener('click', function () {
-            var frame = document.createElement('iframe');
-            frame.src = wrap.getAttribute('data-src') + '?autostart=1';
-            frame.title = wrap.getAttribute('data-title') || 'Interactive 3D model';
-            frame.setAttribute('allow', 'autoplay; fullscreen; xr-spatial-tracking');
-            frame.setAttribute('allowfullscreen', '');
-            frame.className = 'embed-3d-frame';
-            wrap.innerHTML = '';
-            wrap.appendChild(frame);
+            var frame = prepare3d(wrap);
+            wrap.classList.add('is-live');
+            frame.removeAttribute('tabindex');
             frame.focus();
         });
     });

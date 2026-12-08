@@ -102,7 +102,9 @@ If she sends a new CV, check it doesn't contain her phone number before publishi
 
 **3D models:** Sketchfab viewers are not embedded directly. Each is a `<div class="embed-3d" data-src="…/embed">`
 with a still picture that fills the frame (object-fit: cover) and a small "View in 3D" button in the top-right
-corner (Tahira wanted it subtle, not a big bar); `site.js` loads the real viewer when clicked. Posters:
+corner (Tahira wanted it subtle, not a big bar). `site.js` starts loading the Sketchfab viewer in the background,
+hidden under the picture, once the reader scrolls within ~800px of it, and reveals it on click (with a "Loading
+3D model…" message if it isn't ready). Loading only on click felt far too slow, so don't go back to that. Posters:
 Fish Pump uses `cad-and-print-side-by-side.jpg` (a 1920x1080 picture made from the CAD render and the printed-housing
 photo, side by side). Don't use `organic-housing-concept.jpg` there: it is a concept, not the real model. iPad uses `bracket.jpg`.
 
