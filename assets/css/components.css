@@ -1,0 +1,284 @@
+/* Styles for various UI components like navigation, buttons, cards, and layout elements. */
+.site-header {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-mark {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--text-color);
+    background: var(--text-color);
+    color: var(--background-color);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-color);
+    transition: color 300ms ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-num {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-color);
+}
+
+.index-strip {
+    align-items: stretch;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.index-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.1rem 0.8rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.index-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    border-left: 1px solid var(--border-color);
+    padding: 0.8rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 300ms ease, background-color 300ms ease;
+}
+
+.index-link:hover {
+    color: var(--text-color);
+    background: var(--surface-color);
+}
+
+.index-num {
+    font-size: 0.58rem;
+    color: var(--accent-color);
+}
+
+.section-kicker {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    color: var(--text-color);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.section-kicker::before {
+    content: "[";
+    color: var(--accent-color);
+}
+
+.section-kicker::after {
+    content: "]";
+    color: var(--accent-color);
+}
+
+.hero-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--text-color);
+}
+
+.gradient-name {
+    color: var(--text-color);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.panel {
+    border: 1px solid var(--border-color);
+    background: transparent;
+}
+
+.media-frame {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    background: var(--surface-color);
+}
+
+.project-card {
+    transition: border-color 300ms ease;
+}
+
+.project-card:hover {
+    border-color: var(--text-color);
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.stat-card {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.skill-card {
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    background: transparent;
+    padding: 1.75rem;
+    transition: border-color 300ms ease;
+}
+
+.skill-card:hover {
+    border-color: var(--text-color);
+}
+
+.mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.tick-rule {
+    height: 9px;
+    border-bottom: 1px solid var(--border-color);
+    background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px);
+    background-size: 22px 6px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+}
+
+.hero-edge-label {
+    position: absolute;
+    top: 50%;
+    right: 0.9rem;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.spec-panel {
+    border: 1px solid var(--border-color);
+}
+
+.spec-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-color);
+    padding: 0.7rem 1.1rem;
+}
+
+.spec-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.1rem;
+}
+
+.spec-row:last-child {
+    border-bottom: 0;
+}
+
+.spec-index {
+    padding-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--accent-color);
+}
+
+.spec-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-value {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+}
+
+.spec-label {
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.social-link {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+.social-link:hover {
+    border-color: var(--text-color);
+    background: var(--text-color);
+    color: var(--background-color);
+}
+
+.media-blend {
+    background-size: 7000% 7000%;
+    background-position: 3% 3%;
+    background-repeat: no-repeat;
+}

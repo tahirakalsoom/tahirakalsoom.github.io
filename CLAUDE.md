@@ -1,0 +1,106 @@
+# Tahira Kalsoom — portfolio website
+
+Read this first. It explains how the site works so any new chat can make changes right away.
+
+## Who this is for
+
+Tahira is a CAD designer, not a developer. When working with her:
+- Use plain language and skip the jargon. Keep explanations short.
+- Give one step at a time and wait for her to confirm before moving on.
+- When she has to click something or make an account, say exactly what to click.
+
+## What the site is
+
+- A plain static website: HTML, CSS and a little JavaScript. There's no build step, no framework and no database.
+- Code is stored in Tahira's GitHub account and hosted free with **GitHub Pages**.
+- Any change pushed to the `main` branch goes live automatically within about 1–2 minutes.
+- Domain: **tahirakalsoom.com**. The `CNAME` file (once added) tells GitHub Pages to use this domain.
+- The site was moved off SITE123 in December 2026. The design is a faithful copy of the SITE123 version, which was built with SITE123's AI builder using Tailwind CSS.
+
+## Files
+
+```
+index.html                 Homepage: hero, About, project cards (Work), Contact
+resume.html                Resume page (with "download CV" button)
+halovr.html                Case study: HaloVR headset
+fish-pump.html             Case study: Fish Pump (reverse engineering)
+ipad-wall-mount.html       Case study: iPad Wall Mount
+material-research.html     Case study: PolyJet printing on swimwear (has a Chart.js bar chart)
+
+images/<project>/          All photos and renders, one folder per project (plus images/about/)
+files/                     Downloadable PDFs (CV, research paper)
+
+assets/css/theme.css       Colours and fonts (CSS variables): change the look site-wide here
+assets/css/components.css  Shared component styles (header, cards, labels…)
+assets/css/main.css        Base styles
+assets/css/layout.css      Section spacing, print styles
+assets/css/custom.css      Empty. Put NEW styles here (it loads last, so it overrides the rest)
+assets/css/pages/<page>.css  Pre-compiled Tailwind CSS, one per page (see warning below)
+assets/js/app.js           Mobile menu
+assets/js/casestudy-modal.js  Homepage "Core skills" links open case studies in a pop-up
+assets/js/research-chart.js   Data for the adhesion chart on material-research.html
+assets/js/resume.js        Print button on resume page
+assets/vendor/             Font Awesome icons and Chart.js, stored locally (don't edit)
+favicon.svg                The "TK" browser-tab icon
+.nojekyll                  Tells GitHub Pages to serve files as-is (keep it)
+```
+
+Fonts (Space Grotesk, Inter, JetBrains Mono) load from Google Fonts.
+The two interactive 3D models are embedded from Tahira's **Sketchfab** account:
+Fish Pump `77424cbad4b846bc9b1c37445e606a26`, iPad Wall Mount `f2d6947b7a574b93af5552683818d037`.
+
+## Important: Tailwind classes
+
+The pages use Tailwind utility classes (like `mt-6`, `text-[var(--text-muted)]`, `lg:grid-cols-2`).
+Each `assets/css/pages/<page>.css` file **only contains the classes that page used when it was copied**.
+There is no Tailwind build. So:
+
+- **Reusing a class that already exists on the same page is safe.** You can check with
+  `grep -F '.mt-6' assets/css/pages/index.css` (escape special characters such as `[`, `:` or `/`).
+- **A brand-new class will NOT work.** Write a small named class in `assets/css/custom.css` instead,
+  using the theme variables (`var(--accent-color)`, `var(--font-heading)`, etc.).
+- Copying a block of HTML from one page to another can lose styling for the same reason. Check the classes.
+
+## Common tasks
+
+**Change text:** edit the HTML file directly. Each section starts with a comment saying what it is.
+
+**Add or replace an image:** put the file in `images/<project>/` with a short lowercase-hyphenated name
+(e.g. `final-prototype.jpg`). Keep photos under ~2000px wide and preferably under ~500 KB (JPG for photos,
+PNG only when transparency is needed). Always write a meaningful `alt="…"`.
+
+**Add a new project:**
+1. Copy the closest existing case study (e.g. `ipad-wall-mount.html`) to `new-project.html`, and copy its
+   CSS: `assets/css/pages/ipad-wall-mount.css` → `assets/css/pages/new-project.css`. Update the
+   stylesheet link in the new page's `<head>`.
+2. Update the title, description, canonical URL and the `og:`/`twitter:` meta tags in `<head>`.
+3. Add a card to the Work section in `index.html` (copy an existing `project-card`).
+4. Add the project to the header "index strip" (the `01 haloVR / 02 fish pump…` row) on **every** page.
+   The header and footer are repeated in all six pages, so menu changes must be made in every page.
+
+**Change colours or fonts:** edit `assets/css/theme.css`.
+
+**Replace the CV:** overwrite `files/Tahira_Kalsoom_CV.pdf` (keep the same name).
+
+**Edit chart data:** `assets/js/research-chart.js`.
+
+## Links between pages
+
+Project pages link back to homepage sections with `./#work`, `./#about`, `./#contact`. The logo links to `./`.
+Links to other pages are relative (`halovr.html`), so the site works both on tahirakalsoom.com and on the
+`github.io` preview address.
+
+## Previewing and publishing
+
+- Quick preview: open the files in a browser, or run `python3 -m http.server` in this folder and
+  visit http://localhost:8000.
+- Publish: commit and push to `main`, or upload the changed files on github.com.
+  GitHub Pages rebuilds automatically. Check the **Actions** tab on GitHub if a change doesn't appear.
+
+## Ideas for later (not done yet)
+
+- Share the header/footer between pages so menu edits happen in one place.
+- Move to a proper Tailwind build so any class works.
+- Compress `files/material-research-paper.pdf` (~19 MB).
+- Fix the hero edge label: it says "Toronto" while the header says "Kitchener".
+- Fix alt text: the About photo is a graduation portrait, but its alt text says "modeling a 3D part".

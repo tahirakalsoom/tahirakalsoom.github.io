@@ -1,0 +1,21 @@
+/* Layout utilities for section padding, backgrounds, and print styles. */
+.section-pad {
+    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.hero-split,
+.contact-section {
+    background: transparent;
+}
+
+@media print {
+    .site-header,
+    footer {
+        display: none !important;
+    }
+
+    body::before {
+        display: none !important;
+    }
+}

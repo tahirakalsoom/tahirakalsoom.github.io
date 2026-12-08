@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><!-- Regular Meta Info -->
+<title>PolyJet 3D Printing on Swimwear Fabrics — Material Research</title>
+<meta name="description" content="Can a rigid 3D-printed photopolymer bond to stretchy swimwear fabric? A condensed look at VeroClear adhesion on four swimwear fabrics, tested dry, in water...">
+<meta name="keywords" content="PolyJet 3D printing swimwear fabric adhesion">
+<link rel="canonical" href="https://tahirakalsoom.com/material-research.html">
+<!-- Favicon -->
+<!-- Facebook Meta Info -->
+<meta property="og:url" content="https://tahirakalsoom.com/material-research.html">
+<meta property="og:image" content="https://tahirakalsoom.com/images/material-research/adhesion-test-rig.jpg">
+<meta property="og:description" content="Can a rigid 3D-printed photopolymer bond to stretchy swimwear fabric? A condensed look at VeroClear adhesion on four swimwear fabrics, tested dry, in water...">
+<meta property="og:title" content="PolyJet 3D Printing on Swimwear Fabrics — Material Research">
+<meta property="og:site_name" content="PolyJet 3D Printing on Swimwear Fabrics — Material Research">
+<meta property="og:see_also" content="https://tahirakalsoom.com">
+<!-- Twitter Meta Info -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://tahirakalsoom.com/material-research.html">
+<meta name="twitter:title" content="PolyJet 3D Printing on Swimwear Fabrics — Material Research">
+<meta name="twitter:description" content="Can a rigid 3D-printed photopolymer bond to stretchy swimwear fabric? A condensed look at VeroClear adhesion on four swimwear fabrics, tested dry, in water...">
+<meta name="twitter:image" content="https://tahirakalsoom.com/images/material-research/adhesion-test-rig.jpg">
+
+    <!-- Shared head content with fonts, Tailwind, and app CSS. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="assets/css/pages/material-research.css">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/custom.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]" style="font-family: var(--font-body);">
+    <!-- Site header with navigation, project links, and mobile menu. -->
+<header class="site-header fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto max-w-[calc(88rem+4rem)] px-5 sm:px-8">
+        <div class="flex items-center justify-between gap-4 border-b border-[var(--border-color)] py-3">
+            <a href="./" class="flex min-w-0 items-center gap-3 transition-opacity duration-300 hover:opacity-70" aria-label="Tahira Kalsoom — back to top">
+                <span class="brand-mark" aria-hidden="true">TK</span>
+                <span class="min-w-0">
+                    <span class="block truncate text-sm font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
+                    <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+                <a href="./#work" class="nav-link"><span class="nav-num">01</span>Work</a>
+                <a href="./#about" class="nav-link"><span class="nav-num">02</span>About</a>
+                <a href="resume.html" class="nav-link"><span class="nav-num">03</span>Resume</a>
+                <a href="./#contact" class="nav-link"><span class="nav-num">04</span>Contact</a>
+            </nav>
+
+            <button type="button" id="navOpenButton" class="inline-flex min-h-11 w-11 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)] lg:hidden" aria-label="Open menu">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div class="index-strip hidden lg:flex">
+                                    <a href="halovr.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">01</span>haloVR</a>
+                        <a href="fish-pump.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">02</span>fish pump</a>
+                        <a href="ipad-wall-mount.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">03</span>ipad stand</a>
+                        <a href="material-research.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">04</span>PolyJet Printing</a>
+                    </div>
+    </div>
+
+    <div id="navOverlay" class="fixed inset-0 z-[80] hidden min-h-dvh flex-col overflow-y-auto bg-[var(--background-color)] lg:hidden" aria-hidden="true">
+        <div class="shrink-0 border-b border-[var(--border-color)]">
+            <div class="mx-auto flex w-full max-w-[calc(88rem+4rem)] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+                <a href="./" class="nav-close-link flex min-w-0 items-center gap-3">
+                    <span class="brand-mark" aria-hidden="true">TK</span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-sm font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
+                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD &amp; 3D Printing</span>
+                    </span>
+                </a>
+                <button type="button" id="navCloseButton" class="inline-flex min-h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div class="mx-auto w-full max-w-md flex-1 px-5 py-10 sm:px-8">
+            <nav class="grid divide-y divide-[var(--border-color)]" aria-label="Mobile navigation">
+                <a href="./" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Home</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#work" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Work</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="halovr.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>haloVR case study</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#about" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>About</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="resume.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Resume</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#contact" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Contact</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+            </nav>
+        </div>
+    </div>
+</header>    <main id="top">
+        <!-- Hero section for the material research case study. -->
+<section class="relative isolate border-b border-[var(--border-color)] px-5 pb-16 pt-40 sm:px-8 lg:pb-20 lg:pt-52">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">Case Study — Material Research</p>
+        <h1 class="mt-8 max-w-4xl text-5xl font-black leading-[0.9] tracking-[-0.04em] text-[var(--text-color)] sm:text-6xl lg:text-7xl" style="font-family: var(--font-heading);">PolyJet printing onto swimwear</h1>
+        <p class="mt-8 max-w-2xl text-lg leading-8 text-[var(--text-muted)] sm:text-xl sm:leading-9">Can a rigid, 3D-printed photopolymer grip stretchy swimwear fabric — and keep gripping after water and chlorine? I printed VeroClear directly onto four swimwear fabrics and pulled it off to find out.</p>
+
+                <dl class="mt-14 grid gap-px border border-[var(--border-color)] bg-[var(--border-color)] sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="bg-[var(--background-color)] p-6">
+                <dt class="mono-label text-[var(--text-muted)]">Material</dt>
+                <dd class="mt-3 text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">VeroClear</dd>
+            </div>
+                        <div class="bg-[var(--background-color)] p-6">
+                <dt class="mono-label text-[var(--text-muted)]">Printer</dt>
+                <dd class="mt-3 text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Stratasys J850 Prime</dd>
+            </div>
+                        <div class="bg-[var(--background-color)] p-6">
+                <dt class="mono-label text-[var(--text-muted)]">Test</dt>
+                <dd class="mt-3 text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Perpendicular tensile</dd>
+            </div>
+                        <div class="bg-[var(--background-color)] p-6">
+                <dt class="mono-label text-[var(--text-muted)]">Conditions</dt>
+                <dd class="mt-3 text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Dry · Water · Chlorine</dd>
+            </div>
+                    </dl>
+    </div>
+</section>        <!-- Context section explaining the motivation for the research. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
+        <div>
+            <p class="section-kicker">Why this project</p>
+        </div>
+        <div>
+            <h2 class="max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl" style="font-family: var(--font-heading);">The gap: nobody had printed on swimwear.</h2>
+            <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">Printing 3D structures straight onto fabric is well established — studies have bonded PLA and ABS onto woven and knitted textiles, and shown that deeper mechanical interlocking gives a firmer hold. But swimwear is a different problem: its fabrics are elastic, constantly soaked and exposed to chlorine, and almost every adhesion test on record was run dry.</p>
+            <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">That left a real question for anyone wanting to 3D-print detail onto a swimsuit. So this project tested a rigid photopolymer on actual swimwear fabrics — dry, after water immersion, and after chlorinated pool water — to see whether a printed element could survive real swimming.</p>
+        </div>
+    </div>
+</section>        <!-- Methodology section detailing the research approach and test setup. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">Approach</p>
+        <h2 class="mt-6 max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">Print a peg, pull it off, measure the force.</h2>
+
+                <div class="mt-14 grid gap-px border border-[var(--border-color)] bg-[var(--border-color)] md:grid-cols-3">
+                        <div class="flex flex-col gap-5 bg-[var(--background-color)] p-8">
+                <div class="flex items-center justify-between">
+                    <i class="fa-solid fa-cube text-lg text-[var(--accent-color)]" aria-hidden="true"></i>
+                    <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">01</span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Print the pegs</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">Small VeroClear &quot;dollies&quot; were printed directly onto each fabric on the Stratasys J850 Prime. Prints were run parallel to the jetting head so the photopolymer laid down evenly.</p>
+            </div>
+                        <div class="flex flex-col gap-5 bg-[var(--background-color)] p-8">
+                <div class="flex items-center justify-between">
+                    <i class="fa-solid fa-droplet text-lg text-[var(--accent-color)]" aria-hidden="true"></i>
+                    <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">02</span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Condition the samples</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">Each fabric was tested three ways — dry, after two hours submerged in water, and after two hours in chlorinated pool water (26°C, 2.9 mg/L chlorine) — then air-dried.</p>
+            </div>
+                        <div class="flex flex-col gap-5 bg-[var(--background-color)] p-8">
+                <div class="flex items-center justify-between">
+                    <i class="fa-solid fa-arrow-down text-lg text-[var(--accent-color)]" aria-hidden="true"></i>
+                    <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">03</span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Pull until it lets go</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">A Hounsfield H10KS pulled each dolly straight off at 100 mm/min. The peak force before the bond failed was recorded as the adhesion strength.</p>
+            </div>
+                    </div>
+
+        <figure class="mt-8 border border-[var(--border-color)]">
+            <div class="flex items-center justify-center border-b border-[var(--border-color)] bg-[var(--surface-color)] p-4">
+                <img alt="Hounsfield H10KS tensile testing machine set up for the fabric adhesion test" class="max-h-[520px] w-auto" src="images/material-research/tensile-testing-machine.jpg" loading="lazy">
+            </div>
+            <figcaption class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span class="mono-label text-[var(--text-muted)]">Fig. 01 — During testing</span>
+                <span class="text-sm leading-6 text-[var(--text-muted)]">Force applied at 100 mm/min until the bond lets go.</span>
+            </figcaption>
+        </figure>
+
+        <p class="mt-8 max-w-3xl text-sm leading-7 text-[var(--text-muted)]">The bare fabrics were also pulled to failure on the same machine to record their own tensile strength, giving a baseline to compare the adhesion against.</p>
+    </div>
+</section>        <!-- Section detailing the swimwear fabrics used in the research. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-4 border-b border-[var(--border-color)] pb-8 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="section-kicker">Materials</p>
+                <h2 class="mt-5 text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl" style="font-family: var(--font-heading);">Four swimwear fabrics.</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-7 text-[var(--text-muted)]">All sourced from a specialist swimwear supplier and measured for thickness before testing.</p>
+        </div>
+
+                <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <article class="flex h-full flex-col border border-[var(--border-color)]">
+                <div class="h-24 border-b border-[var(--border-color)]" style="background: #141414;"></div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Black Riviera</h3>
+                    <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">80% Micro Polyamide (Nylon), 20% Elastane</p>
+                    <dl class="mt-auto pt-6">
+                        <dt class="mono-label text-[var(--text-muted)]">Thickness</dt>
+                        <dd class="mt-1 text-base font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">0.597 mm</dd>
+                    </dl>
+                    <p class="mt-4 border-t border-[var(--border-color)] pt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">Ultra-chlorine resistant · four-way stretch</p>
+                </div>
+            </article>
+                        <article class="flex h-full flex-col border border-[var(--border-color)]">
+                <div class="h-24 border-b border-[var(--border-color)]" style="background: #d9d9d2;"></div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Olympus Heavyweight</h3>
+                    <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">69% Polyester, 31% Spandex</p>
+                    <dl class="mt-auto pt-6">
+                        <dt class="mono-label text-[var(--text-muted)]">Thickness</dt>
+                        <dd class="mt-1 text-base font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">0.581 mm</dd>
+                    </dl>
+                    <p class="mt-4 border-t border-[var(--border-color)] pt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">Thick, stretchy · water resistant</p>
+                </div>
+            </article>
+                        <article class="flex h-full flex-col border border-[var(--border-color)]">
+                <div class="h-24 border-b border-[var(--border-color)]" style="background: #141414;"></div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Microfibre</h3>
+                    <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">100% Polyester</p>
+                    <dl class="mt-auto pt-6">
+                        <dt class="mono-label text-[var(--text-muted)]">Thickness</dt>
+                        <dd class="mt-1 text-base font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">0.244 mm</dd>
+                    </dl>
+                    <p class="mt-4 border-t border-[var(--border-color)] pt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">Water-repellent · smooth, non-porous</p>
+                </div>
+            </article>
+                        <article class="flex h-full flex-col border border-[var(--border-color)]">
+                <div class="h-24 border-b border-[var(--border-color)]" style="background: #0055ff;"></div>
+                <div class="flex flex-1 flex-col p-6">
+                    <h3 class="text-lg font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Shiny Nylon Lycra</h3>
+                    <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">80% Nylon, 20% Lycra</p>
+                    <dl class="mt-auto pt-6">
+                        <dt class="mono-label text-[var(--text-muted)]">Thickness</dt>
+                        <dd class="mt-1 text-base font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">0.587 mm</dd>
+                    </dl>
+                    <p class="mt-4 border-t border-[var(--border-color)] pt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">UV + chlorine resistant · smooth</p>
+                </div>
+            </article>
+                    </div>
+
+        <figure class="mt-12 border border-[var(--border-color)]">
+            <div class="flex items-center justify-center border-b border-[var(--border-color)] bg-[var(--surface-color)] p-4">
+                <img alt="Close-up of blue swimwear fabric held in the testing jaws" class="max-h-[520px] w-auto" src="images/material-research/fabric-in-jaws.jpg" loading="lazy">
+            </div>
+            <figcaption class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span class="mono-label text-[var(--text-muted)]">Fig. 02 — Fabric structure</span>
+                <span class="text-sm leading-6 text-[var(--text-muted)]">How open or tight the knit is decides how deeply the photopolymer can lock in.</span>
+            </figcaption>
+        </figure>
+    </div>
+</section>        <!-- Results section displaying the adhesion test data and chart. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">Results</p>
+        <h2 class="mt-6 max-w-3xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">Water made the bond stronger, not weaker.</h2>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--text-muted)]">Peak adhesion force for VeroClear on each fabric, across the three test conditions.</p>
+
+        <div class="mt-12 border border-[var(--border-color)] p-5 sm:p-8">
+            <div class="h-[320px] sm:h-[400px]">
+                <canvas id="adhesionChart" role="img" aria-label="Bar chart of peak adhesion force by fabric and test condition"></canvas>
+            </div>
+        </div>
+
+                <div class="mt-8 grid gap-px border border-[var(--border-color)] bg-[var(--border-color)] sm:grid-cols-3">
+                        <div class="bg-[var(--background-color)] p-6">
+                <p class="text-3xl font-black tracking-[-0.03em] text-[var(--accent-color)]" style="font-family: var(--font-heading);">160 N</p>
+                <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">Strongest bond — 100% polyester, water-exposed</p>
+            </div>
+                        <div class="bg-[var(--background-color)] p-6">
+                <p class="text-3xl font-black tracking-[-0.03em] text-[var(--accent-color)]" style="font-family: var(--font-heading);">12.6 N</p>
+                <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">Weakest bond — micro polyamide / elastane, dry</p>
+            </div>
+                        <div class="bg-[var(--background-color)] p-6">
+                <p class="text-3xl font-black tracking-[-0.03em] text-[var(--accent-color)]" style="font-family: var(--font-heading);">3×</p>
+                <p class="mt-3 text-sm leading-7 text-[var(--text-muted)]">Polyester held roughly three times stronger than the tight knits</p>
+            </div>
+                    </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div class="panel p-6">
+                <p class="mono-label text-[var(--text-muted)]">Reading the results</p>
+                <p class="mt-4 text-sm leading-7 text-[var(--text-muted)]">On the 69% polyester / 31% spandex fabric the printed dolly snapped before the bond let go — under both water and chlorine. The bond was stronger than the printed material itself, so the real adhesion is higher than the recorded value.</p>
+            </div>
+            <div class="panel p-6">
+                <p class="mono-label text-[var(--text-muted)]">About this chart</p>
+                <p class="mt-4 text-sm leading-7 text-[var(--text-muted)]">Recreated from the peak forces recorded on the Hounsfield H10KS during the study. Values for the spandex blend are lower bounds, for the reason noted alongside.</p>
+            </div>
+        </div>
+    </div>
+</section>        <!-- Key findings and implications of the material research. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">What it means</p>
+        <h2 class="mt-6 max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">Structure decided everything.</h2>
+
+                <div class="mt-14 grid gap-px border border-[var(--border-color)] bg-[var(--border-color)] sm:grid-cols-2">
+                        <div class="flex flex-col gap-4 bg-[var(--background-color)] p-8">
+                <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--accent-color)]">01</span>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Polyester won</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">The most hydrophobic, most rigid, woven fabric held the strongest and most consistent bond — wet or dry. Water slides off it instead of seeping into the joint.</p>
+            </div>
+                        <div class="flex flex-col gap-4 bg-[var(--background-color)] p-8">
+                <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--accent-color)]">02</span>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Open knits lock in</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">Fabrics with bigger pores let the photopolymer flow in and set around the fibres, forming a mechanical grip. Tight, smooth knits had little to grab — down to just 12.6 N.</p>
+            </div>
+                        <div class="flex flex-col gap-4 bg-[var(--background-color)] p-8">
+                <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--accent-color)]">03</span>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Water usually helped</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">After submersion and air-drying, fabrics tightened and pulled the print deeper into the weave. Bonds got stronger, not weaker.</p>
+            </div>
+                        <div class="flex flex-col gap-4 bg-[var(--background-color)] p-8">
+                <span class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--accent-color)]">04</span>
+                <h3 class="text-xl font-bold tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Chlorine took a small toll</h3>
+                <p class="text-base leading-8 text-[var(--text-muted)]">Exposure softened the elastic fibres slightly and trimmed the bond — but adhesion stayed strong, so a printed swimwear detail is realistic.</p>
+            </div>
+                    </div>
+
+        <div class="panel mt-8 p-6 sm:p-8">
+            <p class="mono-label text-[var(--text-muted)]">Where it goes next</p>
+            <p class="mt-4 max-w-3xl text-base leading-8 text-[var(--text-muted)]">The chemistry behind the wet-bond boost is still unexplained, and these were short-term tests. Longer cyclic testing, saltwater and pH variation, and other photopolymers are the obvious next steps toward printed performance swimwear.</p>
+        </div>
+    </div>
+</section>        <!-- Link and embedded view of the full research paper. -->
+<section class="section-pad px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-4 border-b border-[var(--border-color)] pb-8 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="section-kicker">The full study</p>
+                <h2 class="mt-5 text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl" style="font-family: var(--font-heading);">Read the research paper.</h2>
+            </div>
+            <a href="files/material-research-paper.pdf" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-3 border border-[var(--text-color)] px-5 py-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--text-color)] hover:text-[var(--background-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]">Open full paper <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <div class="mt-12 border border-[var(--border-color)] bg-[var(--surface-color)]">
+            <iframe src="files/material-research-paper.pdf" title="Full research paper — Adhesion of 3D printed photopolymers on swimwear fabrics using PolyJet technology" class="h-[70vh] min-h-[420px] w-full" loading="lazy"></iframe>
+        </div>
+
+        <p class="mt-6 max-w-3xl text-sm leading-7 text-[var(--text-muted)]">All photographs, printed samples and test data in this project are my own work. Figures referenced from published studies are credited to their original authors.</p>
+    </div>
+</section>    </main>
+    <!-- Site footer with branding, links, and social media icons. -->
+<footer class="border-t border-[var(--border-color)] px-5 py-8 sm:px-8">
+    <div class="mx-auto max-w-[calc(88rem+4rem)]">
+        <div class="flex flex-col items-center justify-between gap-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-[var(--text-muted)] sm:flex-row">
+            <p class="text-center sm:text-left">© 2026 Tahira Kalsoom</p>
+            <p class="text-center sm:text-right">Rev. 2026 — All rights reserved</p>
+        </div>
+    </div>
+</footer>    <script src="assets/vendor/chart.umd.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/research-chart.js"></script>
+</body>
+</html>

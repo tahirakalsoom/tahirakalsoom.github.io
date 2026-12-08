@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><!-- Regular Meta Info -->
+<title>Fish Pump — Reverse Engineering Case Study</title>
+<meta name="description" content="Reverse engineering an aquarium pump housing: EinScan structured light scanning, CAD rebuild in Fusion 360 and a validated PETG final print.">
+<meta name="keywords" content="fish pump reverse engineering case study">
+<link rel="canonical" href="https://tahirakalsoom.com/fish-pump.html">
+<!-- Favicon -->
+<!-- Facebook Meta Info -->
+<meta property="og:url" content="https://tahirakalsoom.com/fish-pump.html">
+<meta property="og:image" content="https://tahirakalsoom.com/images/fish-pump/assembled-housing.jpg">
+<meta property="og:description" content="Reverse engineering an aquarium pump housing: EinScan structured light scanning, CAD rebuild in Fusion 360 and a validated PETG final print.">
+<meta property="og:title" content="Fish Pump — Reverse Engineering Case Study">
+<meta property="og:site_name" content="Fish Pump — Reverse Engineering Case Study">
+<meta property="og:see_also" content="https://tahirakalsoom.com">
+<!-- Twitter Meta Info -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://tahirakalsoom.com/fish-pump.html">
+<meta name="twitter:title" content="Fish Pump — Reverse Engineering Case Study">
+<meta name="twitter:description" content="Reverse engineering an aquarium pump housing: EinScan structured light scanning, CAD rebuild in Fusion 360 and a validated PETG final print.">
+<meta name="twitter:image" content="https://tahirakalsoom.com/images/fish-pump/assembled-housing.jpg">
+
+    <!-- Shared head content with fonts, Tailwind, and app CSS. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="assets/css/pages/fish-pump.css">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/custom.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]" style="font-family: var(--font-body);">
+    <!-- Site header with navigation, project links, and mobile menu. -->
+<header class="site-header fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto max-w-[calc(88rem+4rem)] px-5 sm:px-8">
+        <div class="flex items-center justify-between gap-4 border-b border-[var(--border-color)] py-3">
+            <a href="./" class="flex min-w-0 items-center gap-3 transition-opacity duration-300 hover:opacity-70" aria-label="Tahira Kalsoom — back to top">
+                <span class="brand-mark" aria-hidden="true">TK</span>
+                <span class="min-w-0">
+                    <span class="block truncate text-sm font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
+                    <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+                <a href="./#work" class="nav-link"><span class="nav-num">01</span>Work</a>
+                <a href="./#about" class="nav-link"><span class="nav-num">02</span>About</a>
+                <a href="resume.html" class="nav-link"><span class="nav-num">03</span>Resume</a>
+                <a href="./#contact" class="nav-link"><span class="nav-num">04</span>Contact</a>
+            </nav>
+
+            <button type="button" id="navOpenButton" class="inline-flex min-h-11 w-11 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)] lg:hidden" aria-label="Open menu">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div class="index-strip hidden lg:flex">
+                                    <a href="halovr.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">01</span>haloVR</a>
+                        <a href="fish-pump.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">02</span>fish pump</a>
+                        <a href="ipad-wall-mount.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">03</span>ipad stand</a>
+                        <a href="material-research.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">04</span>PolyJet Printing</a>
+                    </div>
+    </div>
+
+    <div id="navOverlay" class="fixed inset-0 z-[80] hidden min-h-dvh flex-col overflow-y-auto bg-[var(--background-color)] lg:hidden" aria-hidden="true">
+        <div class="shrink-0 border-b border-[var(--border-color)]">
+            <div class="mx-auto flex w-full max-w-[calc(88rem+4rem)] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+                <a href="./" class="nav-close-link flex min-w-0 items-center gap-3">
+                    <span class="brand-mark" aria-hidden="true">TK</span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-sm font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
+                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD &amp; 3D Printing</span>
+                    </span>
+                </a>
+                <button type="button" id="navCloseButton" class="inline-flex min-h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div class="mx-auto w-full max-w-md flex-1 px-5 py-10 sm:px-8">
+            <nav class="grid divide-y divide-[var(--border-color)]" aria-label="Mobile navigation">
+                <a href="./" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Home</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#work" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Work</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="halovr.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>haloVR case study</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#about" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>About</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="resume.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Resume</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="./#contact" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span>Contact</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+            </nav>
+        </div>
+    </div>
+</header>    <main id="top">
+                <!-- Template for the hero section of a case study page, supporting image or 3D model embeds. -->
+<section class="hero-split relative isolate border-b border-[var(--border-color)] px-5 pb-14 pt-40 sm:px-8 lg:pb-20 lg:pt-52">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">Case Study — Mechanical</p>
+        <h1 class="mt-8 text-5xl font-black leading-[0.88] tracking-[-0.04em] text-[var(--text-color)] sm:text-7xl lg:text-8xl" style="font-family: var(--font-heading);">Fish Pump</h1>
+        <p class="mt-8 max-w-2xl text-lg leading-8 text-[var(--text-muted)] sm:text-xl sm:leading-9">A full reverse engineering workflow for a fish pump housing — capturing the original with EinScan structured light scanning, rebuilding it in Fusion 360 and refining the geometry through 3D-printed prototypes until a clean final print.</p>
+
+        <div class="mt-14 border-t border-[var(--border-color)] pt-8">
+            <p class="flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[var(--text-muted)]"><span aria-hidden="true" class="inline-block h-2 w-2 bg-[var(--accent-color)]"></span>Skills used</p>
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+                                <span class="pill">Reverse engineering</span>
+                                <span class="pill">3D scanning</span>
+                                <span class="pill">EinScan</span>
+                                <span class="pill">Fusion 360</span>
+                                <span class="pill">CAD design</span>
+                                <span class="pill">FDM printing</span>
+                            </div>
+        </div>
+
+        <div class="media-frame mt-14">
+                        <iframe title="Interactive 3D model of Fish Pump on Sketchfab" src="https://sketchfab.com/models/77424cbad4b846bc9b1c37445e606a26/embed" class="aspect-video w-full" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" loading="lazy"></iframe>
+                    </div>
+    </div>
+</section>        <!-- Template for the overview section of a case study page. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
+        <div>
+            <p class="section-kicker">The brief</p>
+        </div>
+        <div>
+            <h2 class="text-2xl font-bold leading-[1.1] tracking-[-0.03em] text-[var(--text-color)] sm:text-3xl" style="font-family: var(--font-heading);">Scan it, rebuild it, print it.</h2>
+                        <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">The task was to reverse engineer a fish pump — capture the existing housing as accurate 3D data, rebuild it as clean CAD and prove the result with a printed prototype. The work followed the pump&#039;s life cycle: scan, reverse engineer, end product.</p>
+                        <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">The objectives were clear: a seamless reverse engineering workflow in Fusion 360, accurate capture of the bottom half with EinScan, rapid prototyping to check every revision, and a comprehensive, economical design for the rebuilt pump.</p>
+                        <p class="mt-6 text-base leading-8 text-[var(--text-muted)]">Modeling from the actual part rather than an idealised sketch kept the housing true to the physical pump, while the print process shaped the geometry so overhangs and internal channels stayed printable without supports.</p>
+                    </div>
+    </div>
+</section>        <!-- Template for the process steps section of a case study page. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+        <p class="section-kicker">Process</p>
+        <h2 class="mt-6 max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">From scan data to a finished print.</h2>
+
+        <div class="mt-14 grid gap-14 lg:gap-20">
+                                    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                <div class="">
+                                        <div class="grid grid-cols-2">
+                        <div class="media-blend aspect-[5/8]" style="background-image: url('images/fish-pump/housing-profile-outline.jpg');">
+                            <img alt="Outline drawing of the pump housing profile captured from the scan data" class="h-full w-full object-contain" src="images/fish-pump/housing-profile-outline.jpg" loading="lazy">
+                        </div>
+                        <div class="media-blend aspect-[5/8]" style="background-image: url('images/fish-pump/internal-channel-outline.jpg');">
+                            <img alt="Section outline of the pump housing internal channel" class="h-full w-full object-contain" src="images/fish-pump/internal-channel-outline.jpg" loading="lazy">
+                        </div>
+                    </div>
+                                    </div>
+                <div class="">
+                    <p class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">01</p>
+                    <h3 class="mt-3 text-2xl font-bold leading-[1.1] tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Scanning the original</h3>
+                    <p class="mt-4 text-base leading-8 text-[var(--text-muted)]">The bottom half of the housing was captured with EinScan using structured light scanning — projecting a pattern onto the surface and reading it back to generate a dense point cloud. Alignment passes and automated scanning covered the internal ribs and mounting bosses in full.</p>
+                </div>
+            </div>
+                                    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                <div class="lg:order-2">
+                                        <div class="grid grid-cols-2">
+                        <div class="media-blend aspect-[5/8]" style="background-image: url('images/fish-pump/cad-render-with-gasket.jpg');">
+                            <img alt="CAD render of the reverse-engineered pump housing with its sealing gasket" class="h-full w-full object-contain" src="images/fish-pump/cad-render-with-gasket.jpg" loading="lazy">
+                        </div>
+                        <div class="media-blend aspect-[5/8]" style="background-image: url('images/fish-pump/technical-drawing.jpg');">
+                            <img alt="Technical drawing showing top and side views of the reverse-engineered pump housing" class="h-full w-full object-contain" src="images/fish-pump/technical-drawing.jpg" loading="lazy">
+                        </div>
+                    </div>
+                                    </div>
+                <div class="lg:order-1">
+                    <p class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">02</p>
+                    <h3 class="mt-3 text-2xl font-bold leading-[1.1] tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Perfecting the rim</h3>
+                    <p class="mt-4 text-base leading-8 text-[var(--text-muted)]">The raw scan came back rough along the sealing rim, so it was rebuilt as clean geometry in Fusion 360. Two iterations tightened the fit — the first attempt sat too loose, and the second locked the lip-and-groove joint with a satisfying click.</p>
+                </div>
+            </div>
+                                    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                <div class="">
+                                        <div class="media-blend aspect-[1/1.04]" style="background-image: url('images/fish-pump/assembled-housing.jpg');">
+                        <img alt="Assembled 3D printed pump housing with electrical components fitted" class="h-full w-full object-contain" src="images/fish-pump/assembled-housing.jpg" loading="lazy">
+                    </div>
+                                    </div>
+                <div class="">
+                    <p class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">03</p>
+                    <h3 class="mt-3 text-2xl font-bold leading-[1.1] tracking-[-0.02em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Electrical fitting and final print</h3>
+                    <p class="mt-4 text-base leading-8 text-[var(--text-muted)]">The internal cavity was checked against the pump&#039;s motor, wiring and grommet so every component fitted without modification, then the housing was printed in PLA as an initial prototype and assembled for a full test run. For the next iteration, I plan to move beyond the simple logo-based exterior toward a more organic, wave-inspired housing — using topology optimization to build an ergonomic enclosure that flows around the internal components, cutting material use while meeting the structural requirements.</p>
+                </div>
+            </div>
+                    </div>
+    </div>
+</section>        <!-- Section displaying a featured image and caption within a case study. -->
+<section class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+                        <figure class="media-frame ">
+            <img alt="EinScan scanner and pump housing during concept exploration" class="aspect-[4/3] w-full object-cover sm:aspect-[8/3]" src="images/fish-pump/einscan-concept.jpg" loading="lazy">
+                        <figcaption class="border-t border-[var(--border-color)] bg-[var(--surface-color)] px-5 py-4 text-sm leading-7 text-[var(--text-muted)]">Concept exploration – Organic housing redesign</figcaption>
+                    </figure>
+            </div>
+</section>    </main>
+    <!-- Site footer with branding, links, and social media icons. -->
+<footer class="border-t border-[var(--border-color)] px-5 py-8 sm:px-8">
+    <div class="mx-auto max-w-[calc(88rem+4rem)]">
+        <div class="flex flex-col items-center justify-between gap-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-[var(--text-muted)] sm:flex-row">
+            <p class="text-center sm:text-left">© 2026 Tahira Kalsoom</p>
+            <p class="text-center sm:text-right">Rev. 2026 — All rights reserved</p>
+        </div>
+    </div>
+</footer>    <script src="assets/js/app.js"></script>
+</body>
+</html>
