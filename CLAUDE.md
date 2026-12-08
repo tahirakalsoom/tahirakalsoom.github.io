@@ -99,7 +99,8 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
 **3D models:** Sketchfab viewers are not embedded directly. Each is a `<div class="embed-3d" data-src="…/embed">`
 with a still picture that fills the frame (object-fit: cover) and a small "View in 3D" button in the top-right
 corner (Tahira wanted it subtle, not a big bar); `site.js` loads the real viewer when clicked. Posters:
-Fish Pump uses `organic-housing-concept.jpg` (the only wide, high-quality Fish Pump image), iPad uses `bracket.jpg`.
+Fish Pump uses `cad-and-print-side-by-side.jpg` (a 1920x1080 picture made from the CAD render and the printed-housing
+photo, side by side). Don't use `organic-housing-concept.jpg` there: it is a concept, not the real model. iPad uses `bracket.jpg`.
 
 **Accessibility features to keep:** "Skip to content" link at the top of each `<body>`, `<main id="top" tabindex="-1">`,
 `aria-current="page"` on the current project in the Work dropdown and phone menu (and `is-current` on "Work"), the phone menu

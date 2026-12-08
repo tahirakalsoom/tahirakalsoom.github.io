@@ -376,10 +376,9 @@ img.zoomable:hover { opacity: 0.88; }
     font-size: 0.8rem;
 }
 
-/* Phones: a slightly taller 3D preview */
+/* Phones: keep the wide 16:9 preview so side-by-side pictures aren't cut off */
 @media (max-width: 640px) {
-    .embed-3d { aspect-ratio: 4 / 3; }
-    .embed-3d-button { top: 0.6rem; right: 0.6rem; }
+    .embed-3d-button { top: 0.5rem; right: 0.5rem; min-height: 32px; padding: 0 0.6rem; font-size: 0.6rem; gap: 0.35rem; }
 }
 /* Hide the back-to-top button while the image viewer is open */
 body.lightbox-open .back-to-top { display: none; }
