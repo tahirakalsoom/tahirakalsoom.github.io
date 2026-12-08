@@ -6,7 +6,7 @@
 html {
     background: var(--background-color);
     color: var(--text-color);
-    scroll-padding-top: 150px;
+    scroll-padding-top: 96px;
 }
 
 body {

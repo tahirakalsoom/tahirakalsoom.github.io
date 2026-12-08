@@ -79,8 +79,9 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
    stylesheet link in the new page's `<head>`.
 2. Update the title, description, canonical URL and the `og:`/`twitter:` meta tags in `<head>`.
 3. Add a card to the Work section in `index.html` (copy an existing `project-card`).
-4. Add the project to the header "index strip" (the `01 haloVR / 02 fish pump…` row) on **every** page.
-   The header and footer are repeated in all six pages, so menu changes must be made in every page.
+4. Add the project to the **Work dropdown** in the header (`<div class="nav-dropdown-menu">`) AND to the
+   phone menu (`nav-project-link` items in `#navOverlay`) on **every** page. The header and footer are
+   repeated in all six pages, so menu changes must be made in every page.
 
 **Change colours or fonts:** edit `assets/css/theme.css`.
 
@@ -92,7 +93,7 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
 with a still picture and a "View in 3D" button; `site.js` loads the real viewer when clicked.
 
 **Accessibility features to keep:** "Skip to content" link at the top of each `<body>`, `<main id="top" tabindex="-1">`,
-`aria-current="page"` + `is-current` on the current project in the header strip and phone menu, the phone menu
+`aria-current="page"` on the current project in the Work dropdown and phone menu (and `is-current` on "Work"), the phone menu
 lists all four projects, the PolyJet chart has a matching data table under it (`<details class="chart-table">`),
 and links to PDFs say the file size. Re-check with an accessibility checker (e.g. axe) after big changes.
 
@@ -103,7 +104,13 @@ cover image (`images/material-research/research-paper-cover.jpg`) linking to it,
 iPad Wall Mount → PolyJet → HaloVR). If you add a project, update this chain. Styles are in `custom.css`.
 
 **Project names:** use the same names everywhere: HaloVR, Fish Pump, iPad Wall Mount, and
-PolyJet Printing on Swimwear (short form "PolyJet Research" in the header strip).
+PolyJet Printing on Swimwear (short form "PolyJet Research" in the menus).
+
+**Header (Dec 2026):** one row only. "Work" has a dropdown listing the projects (opens on hover or keyboard
+focus, Escape closes it; styles in `custom.css`, Escape logic in `site.js`). The old row of project links under
+the header and the vertical "Portfolio — Rev. 2026" edge label were removed at Tahira's request. The subtitle
+under her name is just "CAD Designer" (her location is in the Contact section). Hero top spacing on large
+screens is set by `.hero-top` in `custom.css`.
 
 ## Links between pages
 

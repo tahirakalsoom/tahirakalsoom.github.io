@@ -96,11 +96,6 @@ main:focus { outline: none; }
 }
 
 /* ===== "You are here" markers ===== */
-.index-link.is-current {
-    color: var(--text-color);
-    background: var(--surface-color);
-    box-shadow: inset 0 -2px 0 var(--accent-color);
-}
 .nav-link.is-current { color: var(--accent-color); }
 
 /* Phone menu: projects listed as a group under "Work" */
@@ -403,3 +398,87 @@ img.zoomable:hover { opacity: 0.88; }
 
 /* Hide the back-to-top button while the image viewer is open */
 body.lightbox-open .back-to-top { display: none; }
+
+/* ===== Header: one row on large screens (project strip removed Dec 2026) ===== */
+@media (min-width: 1024px) {
+    .hero-top.lg\:pt-44 { padding-top: 8.5rem; }   /* homepage hero */
+    .hero-top.lg\:pt-52 { padding-top: 10rem; }    /* project + resume heroes */
+}
+
+/* ===== "Work" dropdown: shows all projects on hover or keyboard focus ===== */
+.nav-dropdown { position: relative; }
+.nav-caret {
+    margin-left: 0.4rem;
+    font-size: 0.55rem;
+    transition: transform 200ms ease;
+}
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    z-index: 50;
+    display: grid;
+    min-width: 18rem;
+    margin-top: 0.9rem;
+    border: 1px solid var(--border-color);
+    background: var(--background-color);
+    box-shadow: var(--shadow-soft);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.4rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+/* invisible bridge so the menu doesn't close while the mouse moves down to it */
+.nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 1rem;
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+}
+.nav-dropdown.is-closed .nav-dropdown-menu { opacity: 0; visibility: hidden; }
+.nav-dropdown:hover .nav-caret,
+.nav-dropdown:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dropdown.is-closed .nav-caret { transform: none; }
+.nav-dropdown-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.95rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    transition: background-color 200ms ease, color 200ms ease;
+}
+.nav-dropdown-link:first-child { border-top: 0; }
+.nav-dropdown-link:hover { background: var(--surface-color); }
+.nav-dropdown-link:hover .nav-dropdown-name,
+.nav-dropdown-link[aria-current="page"] .nav-dropdown-name { color: var(--accent-color); }
+.nav-dropdown-num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-color);
+}
+.nav-dropdown-text { display: flex; flex-direction: column; gap: 0.2rem; }
+.nav-dropdown-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: color 200ms ease;
+}
+.nav-dropdown-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}

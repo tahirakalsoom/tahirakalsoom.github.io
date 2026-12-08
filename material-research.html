@@ -46,12 +46,20 @@
                 <span class="brand-mark" aria-hidden="true">TK</span>
                 <span class="min-w-0">
                     <span class="block truncate text-sm font-bold tracking-[-0.01em] text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
-                    <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
+                    <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer</span>
                 </span>
             </a>
 
             <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-                <a href="./#work" class="nav-link"><span class="nav-num">01</span>Work</a>
+                <div class="nav-dropdown">
+                    <a href="./#work" class="nav-link is-current"><span class="nav-num">01</span>Work<i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-menu" aria-label="Projects">
+                        <a href="halovr.html" class="nav-dropdown-link"><span class="nav-dropdown-num">01</span><span class="nav-dropdown-text"><span class="nav-dropdown-name">HaloVR</span><span class="nav-dropdown-tag">Product design</span></span></a>
+                        <a href="fish-pump.html" class="nav-dropdown-link"><span class="nav-dropdown-num">02</span><span class="nav-dropdown-text"><span class="nav-dropdown-name">Fish Pump</span><span class="nav-dropdown-tag">Reverse engineering</span></span></a>
+                        <a href="ipad-wall-mount.html" class="nav-dropdown-link"><span class="nav-dropdown-num">03</span><span class="nav-dropdown-text"><span class="nav-dropdown-name">iPad Wall Mount</span><span class="nav-dropdown-tag">Generative design</span></span></a>
+                        <a href="material-research.html" class="nav-dropdown-link" aria-current="page"><span class="nav-dropdown-num">04</span><span class="nav-dropdown-text"><span class="nav-dropdown-name">PolyJet Research</span><span class="nav-dropdown-tag">Material research</span></span></a>
+                    </div>
+                </div>
                 <a href="./#about" class="nav-link"><span class="nav-num">02</span>About</a>
                 <a href="resume.html" class="nav-link"><span class="nav-num">03</span>Resume</a>
                 <a href="./#contact" class="nav-link"><span class="nav-num">04</span>Contact</a>
@@ -61,13 +69,6 @@
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
-
-        <div class="index-strip hidden lg:flex">
-                                    <a href="halovr.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">01</span>HaloVR</a>
-                        <a href="fish-pump.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">02</span>Fish Pump</a>
-                        <a href="ipad-wall-mount.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">03</span>iPad Wall Mount</a>
-                        <a href="material-research.html" aria-current="page" class="index-link is-current first:border-l-0! first:pl-0!"><span class="index-num">04</span>PolyJet Research</a>
-                    </div>
     </div>
 
     <div id="navOverlay" class="fixed inset-0 z-[80] hidden min-h-dvh flex-col overflow-y-auto bg-[var(--background-color)] lg:hidden" aria-hidden="true">
@@ -77,7 +78,7 @@
                     <span class="brand-mark" aria-hidden="true">TK</span>
                     <span class="min-w-0">
                         <span class="block truncate text-sm font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
-                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
+                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer</span>
                     </span>
                 </a>
                 <button type="button" id="navCloseButton" class="inline-flex min-h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Close menu">
@@ -128,7 +129,7 @@
     </div>
 </header>    <main id="top" tabindex="-1">
         <!-- Hero section for the material research case study. -->
-<section class="relative isolate border-b border-[var(--border-color)] px-5 pb-16 pt-40 sm:px-8 lg:pb-20 lg:pt-52">
+<section class="relative isolate border-b border-[var(--border-color)] px-5 pb-16 pt-40 sm:px-8 lg:pb-20 lg:pt-52 hero-top">
     <div class="mx-auto max-w-6xl">
         <p class="section-kicker">Case Study — Material Research</p>
         <h1 class="mt-8 max-w-4xl text-5xl font-black leading-[0.9] tracking-[-0.04em] text-[var(--text-color)] sm:text-6xl lg:text-7xl" style="font-family: var(--font-heading);">PolyJet printing onto swimwear</h1>

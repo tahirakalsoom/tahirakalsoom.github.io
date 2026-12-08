@@ -25,6 +25,21 @@ document.addEventListener('DOMContentLoaded', function () {
         if (main) { main.focus({ preventScroll: true }); }
     });
 
+    // ---------- Work dropdown: Escape closes it ----------
+    document.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+        dd.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                dd.classList.add('is-closed');
+                var trigger = dd.querySelector('.nav-link');
+                if (trigger) { trigger.focus(); }
+            }
+        });
+        dd.addEventListener('mouseleave', function () { dd.classList.remove('is-closed'); });
+        dd.addEventListener('focusout', function (e) {
+            if (!dd.contains(e.relatedTarget)) { dd.classList.remove('is-closed'); }
+        });
+    });
+
     // ---------- 2. Image viewer ----------
     // Any image inside <main> that isn't already a link can be enlarged.
     var images = Array.prototype.filter.call(
