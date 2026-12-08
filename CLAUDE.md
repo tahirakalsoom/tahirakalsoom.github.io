@@ -112,6 +112,13 @@ the header and the vertical "Portfolio — Rev. 2026" edge label were removed at
 under her name is just "CAD Designer" (her location is in the Contact section). Hero top spacing on large
 screens is set by `.hero-top` in `custom.css`.
 
+## Cache-busting (important)
+
+Every page links its CSS and JS with a version number, e.g. `assets/css/custom.css?v=20261208-1`.
+Browsers and GitHub's servers keep old copies of these files for a while, so **whenever you change any CSS or
+JS file, bump the version on every page** (use today's date plus a counter), for example:
+`sed -i -E 's/\?v=[0-9-]+"/?v=20270115-1"/g' *.html`
+
 ## Links between pages
 
 Project pages link back to homepage sections with `./#work`, `./#about`, `./#contact`. The logo links to `./`.
