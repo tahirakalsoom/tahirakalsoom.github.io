@@ -116,7 +116,10 @@ under her name is just "CAD Designer" (her location is in the Contact section). 
 screens is set by `.hero-top` in `custom.css`. On the homepage, Work / About / Contact turn blue while
 that section is in the middle of the screen (scroll highlighting in `site.js`). The About, Work and Contact
 sections have `screen-section` (each fills at least one screen), and `site.js` sets `--header-h` to the real
-header height so menu clicks line each section up exactly under the header with no stray divider line. The footer only shows
+header height so menu clicks line each section up exactly under the header with no stray divider line.
+The About section is tuned to fit on one screen even in short laptop windows (photo capped to screen height,
+tighter text below 900px tall): see "Fit each homepage section on one screen" in `custom.css`. If About text
+gets longer, re-test at about 1280x640. The footer only shows
 "© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
 Tahira doesn't like the small "01/02/03" numbers inside boxes: they were removed from the project cards,
 Core skills boxes and contact boxes. Don't add them back to boxes (the blue numbers in the menus are fine).
