@@ -507,15 +507,6 @@ body.lightbox-open .back-to-top { display: none; }
 @media (min-width: 1024px) {
     .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.tray-slot { display: none; }
-@media (min-width: 1024px) {
-    .tray-slot {
-        display: block;
-        min-height: 12rem;
-        border: 1px dashed var(--border-color);
-        background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(18, 18, 18, 0.035) 14px 15px);
-    }
-}
 /* tighter card text in the narrower 3-column layout */
 @media (min-width: 1024px) {
     .work-grid .project-card h3 { font-size: 1.6rem; line-height: 1.15; }

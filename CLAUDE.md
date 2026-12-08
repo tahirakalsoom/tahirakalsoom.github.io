@@ -83,9 +83,9 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
    stylesheet link in the new page's `<head>`.
 2. Update the title, description, canonical URL and the `og:`/`twitter:` meta tags in `<head>`.
 3. Add a card to the Work section in `index.html` (copy an existing `project-card`). The Work grid is a
-   3-across "ice-cube tray" on large screens: 4 cards + 2 empty `<div class="tray-slot">` placeholders.
-   When adding a project, **replace one tray-slot** with the new card (keep the total a multiple of 3, adding
-   or removing slots as needed).
+   3-across grid on large screens. With 4 projects the last row has one card and plain white space beside it
+   (Tahira removed the dashed placeholder slots: don't add outlines or placeholders back). A new card simply
+   goes after the last one.
 4. Add the project to the **Work dropdown** in the header (`<div class="nav-dropdown-menu">`) AND to the
    phone menu (`nav-project-link` items in `#navOverlay`) on **every** page. The header and footer are
    repeated in all six pages, so menu changes must be made in every page.
