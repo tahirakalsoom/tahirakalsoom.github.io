@@ -511,3 +511,6 @@ body.lightbox-open .back-to-top { display: none; }
     .work-grid .project-card h3 { font-size: 1.6rem; line-height: 1.15; }
     .work-grid .project-card p { font-size: 0.95rem; line-height: 1.7; }
 }
+
+/* Contact boxes: numbers removed, so keep the icon in the top-right corner */
+.box-top-end { justify-content: flex-end; }
