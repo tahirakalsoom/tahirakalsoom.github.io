@@ -34,7 +34,7 @@ assets/css/theme.css       Colours and fonts (CSS variables): change the look si
 assets/css/components.css  Shared component styles (header, cards, labels…)
 assets/css/main.css        Base styles
 assets/css/layout.css      Section spacing, print styles
-assets/css/custom.css      Empty. Put NEW styles here (it loads last, so it overrides the rest)
+assets/css/custom.css      Put NEW styles here (loads last, overrides the rest). Holds label sizes + next-project styles
 assets/css/pages/<page>.css  Pre-compiled Tailwind CSS, one per page (see warning below)
 assets/js/app.js           Mobile menu
 assets/js/casestudy-modal.js  Homepage "Core skills" links open case studies in a pop-up
@@ -84,6 +84,12 @@ PNG only when transparency is needed). Always write a meaningful `alt="…"`.
 
 **Edit chart data:** `assets/js/research-chart.js`.
 
+**Next-project links:** each case study ends with a "Next project" link (HaloVR → Fish Pump →
+iPad Wall Mount → PolyJet → HaloVR). If you add a project, update this chain. Styles are in `custom.css`.
+
+**Project names:** use the same names everywhere: HaloVR, Fish Pump, iPad Wall Mount, and
+PolyJet Printing on Swimwear (short form "PolyJet Research" in the header strip).
+
 ## Links between pages
 
 Project pages link back to homepage sections with `./#work`, `./#about`, `./#contact`. The logo links to `./`.
@@ -102,5 +108,8 @@ Links to other pages are relative (`halovr.html`), so the site works both on tah
 - Share the header/footer between pages so menu edits happen in one place.
 - Move to a proper Tailwind build so any class works.
 - Compress `files/material-research-paper.pdf` (~19 MB).
-- Fix the hero edge label: it says "Toronto" while the header says "Kitchener".
-- Fix alt text: the About photo is a graduation portrait, but its alt text says "modeling a 3D part".
+- Bigger content improvements suggested in Dec 2026 (need input from Tahira): add engineering numbers to
+  case studies (mass, % material saved, loads, safety factors, tolerances, scan accuracy), full-size
+  drawing PDFs with GD&T, a design-for-manufacturing project, highlight her biomedical engineering
+  background, a clearer role-focused headline, a stronger resume summary, a source for the
+  "33 grams = 11 minutes" claim on HaloVR, and softening "nobody had printed on swimwear".

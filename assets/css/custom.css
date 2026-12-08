@@ -1,2 +1,53 @@
 /* Your own extra styles go here. This file loads last on every page,
    so anything here overrides the styles above it. */
+
+/* Readability: the original small mono labels (9-10px) were hard to read.
+   These override the Tailwind sizes used in the page files. */
+.text-\[0\.58rem\] { font-size: 0.66rem; }
+.text-\[0\.62rem\] { font-size: 0.68rem; }
+.text-\[0\.64rem\] { font-size: 0.7rem; }
+.text-\[0\.66rem\] { font-size: 0.72rem; }
+.text-\[0\.68rem\] { font-size: 0.74rem; }
+
+/* "Next project" link at the bottom of each case study */
+.next-project {
+    border-top: 1px solid var(--border-color);
+    padding: clamp(3rem, 6vw, 5rem) 1.25rem;
+}
+.next-project-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    color: var(--text-color);
+    text-decoration: none;
+}
+.next-project-label,
+.next-project-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.next-project-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    transition: color 300ms ease;
+}
+.next-project-name i {
+    font-size: 0.5em;
+    transition: transform 300ms ease;
+}
+.next-project-link:hover .next-project-name { color: var(--accent-color); }
+.next-project-link:hover .next-project-name i { transform: translateX(0.4rem); }
+@media (min-width: 640px) {
+    .next-project { padding-left: 2rem; padding-right: 2rem; }
+}
