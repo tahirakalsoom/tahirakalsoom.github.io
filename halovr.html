@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="assets/css/custom.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
 <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]" style="font-family: var(--font-body);">
+<a href="#top" class="skip-link">Skip to content</a>
     <!-- Site header with navigation, project links, and mobile menu. -->
 <header class="site-header fixed inset-x-0 top-0 z-40">
     <div class="mx-auto max-w-[calc(88rem+4rem)] px-5 sm:px-8">
@@ -62,7 +63,7 @@
         </div>
 
         <div class="index-strip hidden lg:flex">
-                                    <a href="halovr.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">01</span>HaloVR</a>
+                                    <a href="halovr.html" aria-current="page" class="index-link is-current first:border-l-0! first:pl-0!"><span class="index-num">01</span>HaloVR</a>
                         <a href="fish-pump.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">02</span>Fish Pump</a>
                         <a href="ipad-wall-mount.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">03</span>iPad Wall Mount</a>
                         <a href="material-research.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">04</span>PolyJet Research</a>
@@ -76,7 +77,7 @@
                     <span class="brand-mark" aria-hidden="true">TK</span>
                     <span class="min-w-0">
                         <span class="block truncate text-sm font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
-                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD &amp; 3D Printing</span>
+                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
                     </span>
                 </a>
                 <button type="button" id="navCloseButton" class="inline-flex min-h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Close menu">
@@ -94,8 +95,20 @@
                     <span>Work</span>
                     <i class="fa-solid fa-arrow-right text-base"></i>
                 </a>
-                <a href="halovr.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
-                    <span>HaloVR case study</span>
+                <a href="halovr.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);" aria-current="page">
+                    <span><span class="nav-project-num">01</span>HaloVR</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="fish-pump.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">02</span>Fish Pump</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="ipad-wall-mount.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">03</span>iPad Wall Mount</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="material-research.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">04</span>PolyJet Research</span>
                     <i class="fa-solid fa-arrow-right text-base"></i>
                 </a>
                 <a href="./#about" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
@@ -113,7 +126,7 @@
             </nav>
         </div>
     </div>
-</header>    <main id="top">
+</header>    <main id="top" tabindex="-1">
         <!-- Hero section for the haloVR case study, detailing skills used. -->
 <section class="hero-split relative isolate border-b border-[var(--border-color)] px-5 pb-14 pt-40 sm:px-8 lg:pb-20 lg:pt-52">
     <div class="mx-auto max-w-6xl">
@@ -134,7 +147,7 @@
         </div>
 
         <div class="media-frame mt-14">
-            <img alt="HaloVR headset concept CAD render" class="aspect-video w-full object-cover" src="images/halovr/halovr-hero.jpg">
+            <img alt="HaloVR headset concept CAD render" class="aspect-video w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 91vw, 1150px" src="images/halovr/halovr-hero.jpg" srcset="images/halovr/halovr-hero-800.jpg 800w, images/halovr/halovr-hero-1200.jpg 1200w, images/halovr/halovr-hero.jpg 1448w">
         </div>
     </div>
 </section>        <!-- Overview section for the haloVR case study. -->
@@ -160,16 +173,16 @@
                 <div class="grid gap-4 ">
                                         <div class="grid gap-4 sm:grid-cols-2">
                                                 <figure class="media-frame">
-                            <img alt="CAD feature tree showing the parameter-driven parts of the headset" class="aspect-[4/3] w-full object-cover" src="images/halovr/feature-tree.jpg" loading="lazy">
+                            <img alt="CAD feature tree showing the parameter-driven parts of the headset" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/feature-tree.jpg" srcset="images/halovr/feature-tree-800.jpg 800w, images/halovr/feature-tree.jpg 1024w" loading="lazy">
                         </figure>
                                                 <figure class="media-frame">
-                            <img alt="Parametric CAD sketch driving the headset assembly" class="aspect-[4/3] w-full object-cover" src="images/halovr/parametric-sketch.jpg" loading="lazy">
+                            <img alt="Parametric CAD sketch driving the headset assembly" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/parametric-sketch.jpg" srcset="images/halovr/parametric-sketch-800.jpg 800w, images/halovr/parametric-sketch.jpg 1370w" loading="lazy">
                         </figure>
                                                 <figure class="media-frame">
-                            <img alt="Dimensioned technical drawing of the headset skeleton" class="aspect-[4/3] w-full object-cover" src="images/halovr/technical-drawing.jpg" loading="lazy">
+                            <img alt="Dimensioned technical drawing of the headset skeleton" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/technical-drawing.jpg" srcset="images/halovr/technical-drawing-800.jpg 800w, images/halovr/technical-drawing.jpg 1022w" loading="lazy">
                         </figure>
                                                 <figure class="media-frame">
-                            <img alt="CAD model of the headset before generative design optimisation" class="aspect-[4/3] w-full object-cover" src="images/halovr/before-optimisation.png" loading="lazy">
+                            <img alt="CAD model of the headset before generative design optimisation" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/before-optimisation.png" srcset="images/halovr/before-optimisation-800.png 800w, images/halovr/before-optimisation.png 1024w" loading="lazy">
                         </figure>
                                             </div>
                                     </div>
@@ -183,10 +196,10 @@
                 <div class="grid gap-4 lg:order-2">
                                         <div class="grid gap-4 sm:grid-cols-2">
                                                 <figure class="media-frame">
-                            <img alt="Side profile of the headset prototype showing its balance point" class="aspect-[4/3] w-full object-cover" src="images/halovr/side-profile.png" loading="lazy">
+                            <img alt="Side profile of the headset prototype showing its balance point" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/side-profile.png" srcset="images/halovr/side-profile-800.png 800w, images/halovr/side-profile.png 1024w" loading="lazy">
                         </figure>
                                                 <figure class="media-frame">
-                            <img alt="Topology optimization result showing material distribution across the headset frame" class="aspect-[4/3] w-full object-cover" src="images/halovr/topology-optimisation.png" loading="lazy">
+                            <img alt="Topology optimization result showing material distribution across the headset frame" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 45vw, 264px" src="images/halovr/topology-optimisation.png" srcset="images/halovr/topology-optimisation-800.png 800w, images/halovr/topology-optimisation.png 1024w" loading="lazy">
                         </figure>
                                             </div>
                                     </div>
@@ -200,11 +213,11 @@
                 <p class="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--text-muted)]">03</p>
                 <div class="mt-6 grid gap-6 sm:grid-cols-2">
                                         <figure class="media-frame">
-                        <img alt="Initial generative design geometry with thin features that may be too delicate for reliable 3D printing" class="aspect-[4/3] w-full object-cover" src="images/halovr/initial-generative-design.png" loading="lazy">
+                        <img alt="Initial generative design geometry with thin features that may be too delicate for reliable 3D printing" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 44vw, 562px" src="images/halovr/initial-generative-design.png" srcset="images/halovr/initial-generative-design-800.png 800w, images/halovr/initial-generative-design.png 1280w" loading="lazy">
                                                 <figcaption class="border-t border-[var(--border-color)] px-4 py-3 text-center font-mono text-[0.64rem] uppercase tracking-[0.16em] text-[var(--text-muted)]">Initial generative design geometry with thin features that may be too delicate for reliable 3D printing</figcaption>
                                             </figure>
                                         <figure class="media-frame">
-                        <img alt="Final optimised headset design with topology optimisation lines across the frame" class="aspect-[4/3] w-full object-cover" src="images/halovr/final-optimised-design.png" loading="lazy">
+                        <img alt="Final optimised headset design with topology optimisation lines across the frame" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 44vw, 562px" src="images/halovr/final-optimised-design.png" srcset="images/halovr/final-optimised-design-800.png 800w, images/halovr/final-optimised-design.png 1280w" loading="lazy">
                                                 <figcaption class="border-t border-[var(--border-color)] px-4 py-3 text-center font-mono text-[0.64rem] uppercase tracking-[0.16em] text-[var(--text-muted)]">Modified geometry with reinforced features to improve printability and structural durability.</figcaption>
                                             </figure>
                                     </div>
@@ -218,15 +231,15 @@
         <h2 class="mt-6 max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">Lightweight, balanced and comfortable.</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-3">
                         <figure class="media-frame">
-                <img alt="Final VR Headset Model with Integrated Phone and Aspheric Lenses" class="aspect-[4/3] w-full object-cover" src="images/halovr/final-model.jpg" loading="lazy">
+                <img alt="Final VR Headset Model with Integrated Phone and Aspheric Lenses" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 28vw, 366px" src="images/halovr/final-model.jpg" srcset="images/halovr/final-model-800.jpg 800w, images/halovr/final-model-1200.jpg 1200w, images/halovr/final-model.jpg 1536w" loading="lazy">
                 <figcaption class="border-t border-[var(--border-color)] px-4 py-3 text-center font-mono text-[0.64rem] uppercase tracking-[0.16em] text-[var(--text-muted)]">Final VR Headset Model with Integrated Phone and Aspheric Lenses</figcaption>
             </figure>
                         <figure class="media-frame">
-                <img alt="Wearability Testing — VR Headset with Adjustable Straps" class="aspect-[4/3] w-full object-cover" src="images/halovr/wearability-testing.jpg" loading="lazy">
+                <img alt="Wearability Testing — VR Headset with Adjustable Straps" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 28vw, 366px" src="images/halovr/wearability-testing.jpg" srcset="images/halovr/wearability-testing-800.jpg 800w, images/halovr/wearability-testing.jpg 965w" loading="lazy">
                 <figcaption class="border-t border-[var(--border-color)] px-4 py-3 text-center font-mono text-[0.64rem] uppercase tracking-[0.16em] text-[var(--text-muted)]">Wearability Testing — VR Headset with Adjustable Straps</figcaption>
             </figure>
                         <figure class="media-frame">
-                <img alt="Final prototype" class="aspect-[4/3] w-full object-cover" src="images/halovr/final-prototype.jpg" loading="lazy">
+                <img alt="Final prototype" class="aspect-[4/3] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 28vw, 366px" src="images/halovr/final-prototype.jpg" srcset="images/halovr/final-prototype-800.jpg 800w, images/halovr/final-prototype-1200.jpg 1200w, images/halovr/final-prototype.jpg 1536w" loading="lazy">
                 <figcaption class="border-t border-[var(--border-color)] px-4 py-3 text-center font-mono text-[0.64rem] uppercase tracking-[0.16em] text-[var(--text-muted)]">Final prototype</figcaption>
             </figure>
                     </div>
@@ -250,6 +263,6 @@
         </div>
     </div>
 </footer>    <script src="assets/js/app.js"></script>
-    <script src="assets/js/work.js"></script>
+    <script src="assets/js/site.js"></script>
 </body>
 </html>

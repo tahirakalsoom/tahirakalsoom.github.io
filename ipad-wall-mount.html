@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="assets/css/custom.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
 <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]" style="font-family: var(--font-body);">
+<a href="#top" class="skip-link">Skip to content</a>
     <!-- Site header with navigation, project links, and mobile menu. -->
 <header class="site-header fixed inset-x-0 top-0 z-40">
     <div class="mx-auto max-w-[calc(88rem+4rem)] px-5 sm:px-8">
@@ -64,7 +65,7 @@
         <div class="index-strip hidden lg:flex">
                                     <a href="halovr.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">01</span>HaloVR</a>
                         <a href="fish-pump.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">02</span>Fish Pump</a>
-                        <a href="ipad-wall-mount.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">03</span>iPad Wall Mount</a>
+                        <a href="ipad-wall-mount.html" aria-current="page" class="index-link is-current first:border-l-0! first:pl-0!"><span class="index-num">03</span>iPad Wall Mount</a>
                         <a href="material-research.html" class="index-link first:border-l-0! first:pl-0!"><span class="index-num">04</span>PolyJet Research</a>
                     </div>
     </div>
@@ -76,7 +77,7 @@
                     <span class="brand-mark" aria-hidden="true">TK</span>
                     <span class="min-w-0">
                         <span class="block truncate text-sm font-bold text-[var(--text-color)]" style="font-family: var(--font-heading);">Tahira Kalsoom</span>
-                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD &amp; 3D Printing</span>
+                        <span class="block truncate font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[var(--text-muted)]">CAD Designer - Kitchener</span>
                     </span>
                 </a>
                 <button type="button" id="navCloseButton" class="inline-flex min-h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-color)] text-[var(--text-color)] transition-colors duration-300 hover:bg-[var(--surface-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Close menu">
@@ -94,8 +95,20 @@
                     <span>Work</span>
                     <i class="fa-solid fa-arrow-right text-base"></i>
                 </a>
-                <a href="halovr.html" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
-                    <span>HaloVR case study</span>
+                <a href="halovr.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">01</span>HaloVR</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="fish-pump.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">02</span>Fish Pump</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="ipad-wall-mount.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);" aria-current="page">
+                    <span><span class="nav-project-num">03</span>iPad Wall Mount</span>
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </a>
+                <a href="material-research.html" class="nav-close-link nav-project-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
+                    <span><span class="nav-project-num">04</span>PolyJet Research</span>
                     <i class="fa-solid fa-arrow-right text-base"></i>
                 </a>
                 <a href="./#about" class="nav-close-link flex min-h-16 items-center justify-between text-2xl font-bold text-[var(--text-color)] transition-colors duration-300 hover:text-[var(--accent-color)]" style="font-family: var(--font-heading);">
@@ -113,7 +126,7 @@
             </nav>
         </div>
     </div>
-</header>    <main id="top">
+</header>    <main id="top" tabindex="-1">
                 <!-- Template for the hero section of a case study page, supporting image or 3D model embeds. -->
 <section class="hero-split relative isolate border-b border-[var(--border-color)] px-5 pb-14 pt-40 sm:px-8 lg:pb-20 lg:pt-52">
     <div class="mx-auto max-w-6xl">
@@ -133,7 +146,10 @@
         </div>
 
         <div class="media-frame mt-14">
-                        <iframe title="Interactive 3D model of iPad Wall Mount on Sketchfab" src="https://sketchfab.com/models/f2d6947b7a574b93af5552683818d037/embed" class="aspect-video w-full" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" loading="lazy"></iframe>
+                        <div class="embed-3d" data-src="https://sketchfab.com/models/f2d6947b7a574b93af5552683818d037/embed" data-title="Interactive 3D model of iPad Wall Mount on Sketchfab">
+                <img sizes="(max-width: 639px) 89vw, (max-width: 1023px) 91vw, 1150px" src="images/ipad-wall-mount/bracket.jpg" srcset="images/ipad-wall-mount/bracket-800.jpg 800w, images/ipad-wall-mount/bracket.jpg 1200w" alt="" loading="lazy">
+                <button type="button" class="embed-3d-button"><i class="fa-solid fa-cube" aria-hidden="true"></i> View the iPad Wall Mount in 3D<span>Loads an interactive viewer from Sketchfab</span></button>
+            </div>
                     </div>
     </div>
 </section>        <!-- Template for the overview section of a case study page. -->
@@ -153,7 +169,7 @@
     <div class="mx-auto max-w-6xl">
                 <h2 class="text-2xl font-bold leading-[1.1] tracking-[-0.03em] text-[var(--text-color)] sm:text-3xl" style="font-family: var(--font-heading);">Setting up the generative study</h2>
                         <figure class="media-frame mt-10">
-            <img alt="Exploded CAD assembly and red wall mount for the iPad wall mount" class="aspect-[4/3] w-full object-cover sm:aspect-[8/3]" src="images/ipad-wall-mount/exploded-assembly.jpg" loading="lazy">
+            <img alt="Exploded CAD assembly and red wall mount for the iPad wall mount" class="aspect-[4/3] w-full object-cover sm:aspect-[8/3]" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 91vw, 1150px" src="images/ipad-wall-mount/exploded-assembly.jpg" srcset="images/ipad-wall-mount/exploded-assembly-800.jpg 800w, images/ipad-wall-mount/exploded-assembly-1200.jpg 1200w, images/ipad-wall-mount/exploded-assembly.jpg 2000w" loading="lazy">
                         <figcaption class="border-t border-[var(--border-color)] bg-[var(--surface-color)] px-5 py-4 text-sm leading-7 text-[var(--text-muted)]">Specifically, I constructed and preserved certain geometries (green) while setting up obstacles to avoid (red). Additionally, I applied loads and structural constraints to ensure the integrity of the preserved geometries.</figcaption>
                     </figure>
             </div>
@@ -163,7 +179,7 @@
         <div class="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-16">
             <div>
                                 <figure class="media-frame">
-                    <img alt="Symmetrical 3D-printed bracket with slim ribbed arms and a circular centre boss" class="w-full" src="images/ipad-wall-mount/bracket.jpg" loading="lazy">
+                    <img alt="Symmetrical 3D-printed bracket with slim ribbed arms and a circular centre boss" class="w-full" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 91vw, 504px" src="images/ipad-wall-mount/bracket.jpg" srcset="images/ipad-wall-mount/bracket-800.jpg 800w, images/ipad-wall-mount/bracket.jpg 1200w" loading="lazy">
                                         <figcaption class="border-t border-[var(--border-color)] bg-[var(--surface-color)] px-5 py-4 text-sm leading-7 text-[var(--text-muted)]">The final generative bracket — symmetrical, ribbed and ready to 3D print.</figcaption>
                                     </figure>
                             </div>
@@ -193,5 +209,6 @@
         </div>
     </div>
 </footer>    <script src="assets/js/app.js"></script>
+    <script src="assets/js/site.js"></script>
 </body>
 </html>

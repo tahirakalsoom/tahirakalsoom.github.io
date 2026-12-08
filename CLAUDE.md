@@ -37,10 +37,11 @@ assets/css/layout.css      Section spacing, print styles
 assets/css/custom.css      Put NEW styles here (loads last, overrides the rest). Holds label sizes + next-project styles
 assets/css/pages/<page>.css  Pre-compiled Tailwind CSS, one per page (see warning below)
 assets/js/app.js           Mobile menu
-assets/js/casestudy-modal.js  Homepage "Core skills" links open case studies in a pop-up
+assets/js/site.js          Back-to-top button, image viewer (click any image in <main>), 3D click-to-load
 assets/js/research-chart.js   Data for the adhesion chart on material-research.html
 assets/js/resume.js        Print button on resume page
 assets/vendor/             Font Awesome icons and Chart.js, stored locally (don't edit)
+tools/responsive_images.py Makes phone-sized copies of images (name-800.jpg, name-1200.jpg) + srcset
 favicon.svg                The "TK" browser-tab icon
 .nojekyll                  Tells GitHub Pages to serve files as-is (keep it)
 ```
@@ -67,7 +68,10 @@ There is no Tailwind build. So:
 
 **Add or replace an image:** put the file in `images/<project>/` with a short lowercase-hyphenated name
 (e.g. `final-prototype.jpg`). Keep photos under ~2000px wide and preferably under ~500 KB (JPG for photos,
-PNG only when transparency is needed). Always write a meaningful `alt="…"`.
+PNG only when transparency is needed). Always write a meaningful `alt="…"` (the image viewer also uses the
+`<figcaption>` if the image is inside a `<figure>`). Then run `python3 tools/responsive_images.py` to make the
+phone-sized copies and update `srcset`. Never delete the `-800`/`-1200` files by hand; `src=` always points at
+the full-size original. Add `data-no-zoom` to an image to keep it out of the image viewer.
 
 **Add a new project:**
 1. Copy the closest existing case study (e.g. `ipad-wall-mount.html`) to `new-project.html`, and copy its
@@ -83,6 +87,17 @@ PNG only when transparency is needed). Always write a meaningful `alt="…"`.
 **Replace the CV:** overwrite `files/Tahira_Kalsoom_CV.pdf` (keep the same name).
 
 **Edit chart data:** `assets/js/research-chart.js`.
+
+**3D models:** Sketchfab viewers are not embedded directly. Each is a `<div class="embed-3d" data-src="…/embed">`
+with a still picture and a "View in 3D" button; `site.js` loads the real viewer when clicked.
+
+**Accessibility features to keep:** "Skip to content" link at the top of each `<body>`, `<main id="top" tabindex="-1">`,
+`aria-current="page"` + `is-current` on the current project in the header strip and phone menu, the phone menu
+lists all four projects, the PolyJet chart has a matching data table under it (`<details class="chart-table">`),
+and links to PDFs say the file size. Re-check with an accessibility checker (e.g. axe) after big changes.
+
+**Research paper:** `files/material-research-paper.pdf` was compressed from 19 MB to 1.8 MB. The page shows a
+cover image (`images/material-research/research-paper-cover.jpg`) linking to it, not an embedded PDF.
 
 **Next-project links:** each case study ends with a "Next project" link (HaloVR → Fish Pump →
 iPad Wall Mount → PolyJet → HaloVR). If you add a project, update this chain. Styles are in `custom.css`.
@@ -107,7 +122,6 @@ Links to other pages are relative (`halovr.html`), so the site works both on tah
 
 - Share the header/footer between pages so menu edits happen in one place.
 - Move to a proper Tailwind build so any class works.
-- Compress `files/material-research-paper.pdf` (~19 MB).
 - Bigger content improvements suggested in Dec 2026 (need input from Tahira): add engineering numbers to
   case studies (mass, % material saved, loads, safety factors, tolerances, scan accuracy), full-size
   drawing PDFs with GD&T, a design-for-manufacturing project, highlight her biomedical engineering
