@@ -78,7 +78,10 @@ the full-size original. Add `data-no-zoom` to an image to keep it out of the ima
    CSS: `assets/css/pages/ipad-wall-mount.css` → `assets/css/pages/new-project.css`. Update the
    stylesheet link in the new page's `<head>`.
 2. Update the title, description, canonical URL and the `og:`/`twitter:` meta tags in `<head>`.
-3. Add a card to the Work section in `index.html` (copy an existing `project-card`).
+3. Add a card to the Work section in `index.html` (copy an existing `project-card`). The Work grid is a
+   3-across "ice-cube tray" on large screens: 4 cards + 2 empty `<div class="tray-slot">` placeholders.
+   When adding a project, **replace one tray-slot** with the new card (keep the total a multiple of 3, adding
+   or removing slots as needed).
 4. Add the project to the **Work dropdown** in the header (`<div class="nav-dropdown-menu">`) AND to the
    phone menu (`nav-project-link` items in `#navOverlay`) on **every** page. The header and footer are
    repeated in all six pages, so menu changes must be made in every page.
@@ -111,7 +114,9 @@ focus, Escape closes it; styles in `custom.css`, Escape logic in `site.js`). The
 the header and the vertical "Portfolio — Rev. 2026" edge label were removed at Tahira's request. The subtitle
 under her name is just "CAD Designer" (her location is in the Contact section). Hero top spacing on large
 screens is set by `.hero-top` in `custom.css`. On the homepage, Work / About / Contact turn blue while
-that section is in the middle of the screen (scroll highlighting in `site.js`). The footer only shows
+that section is in the middle of the screen (scroll highlighting in `site.js`). The About, Work and Contact
+sections have `screen-section` (each fills at least one screen), and `site.js` sets `--header-h` to the real
+header height so menu clicks line each section up exactly under the header with no stray divider line. The footer only shows
 "© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
 
 ## Cache-busting (important)

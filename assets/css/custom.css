@@ -482,3 +482,32 @@ body.lightbox-open .back-to-top { display: none; }
     text-transform: uppercase;
     color: var(--text-muted);
 }
+
+/* ===== Homepage sections fill the screen (Dec 2026) =====
+   --header-h is set by site.js to the real header height, so a menu click
+   lines the section up exactly under the header (no stray divider line). */
+.screen-section {
+    display: grid;
+    align-content: center;
+    min-height: calc(100vh - var(--header-h, 64px));
+    min-height: calc(100svh - var(--header-h, 64px));
+}
+
+/* ===== Work grid: 3 across on large screens, like an ice-cube tray ===== */
+@media (min-width: 1024px) {
+    .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.tray-slot { display: none; }
+@media (min-width: 1024px) {
+    .tray-slot {
+        display: block;
+        min-height: 12rem;
+        border: 1px dashed var(--border-color);
+        background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(18, 18, 18, 0.035) 14px 15px);
+    }
+}
+/* tighter card text in the narrower 3-column layout */
+@media (min-width: 1024px) {
+    .work-grid .project-card h3 { font-size: 1.6rem; line-height: 1.15; }
+    .work-grid .project-card p { font-size: 0.95rem; line-height: 1.7; }
+}

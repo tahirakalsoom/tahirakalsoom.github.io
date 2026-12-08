@@ -4,6 +4,17 @@
 //   3. 3D models: show a picture first, load the Sketchfab viewer only when asked
 document.addEventListener('DOMContentLoaded', function () {
 
+    // ---------- Header height -> CSS variable (used for menu-click scrolling) ----------
+    var header = document.querySelector('.site-header');
+    function setHeaderHeight() {
+        if (header) {
+            document.documentElement.style.setProperty('--header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+        }
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    window.addEventListener('load', setHeaderHeight);
+
     // ---------- 1. Back to top ----------
     var toTop = document.createElement('button');
     toTop.type = 'button';

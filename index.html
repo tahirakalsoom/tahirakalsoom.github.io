@@ -24,17 +24,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="assets/css/pages/index.css?v=20261208-2">
+<link rel="stylesheet" href="assets/css/pages/index.css?v=20261208-3">
 <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261208-2">
-<link rel="stylesheet" href="assets/css/main.css?v=20261208-2">
-<link rel="stylesheet" href="assets/css/components.css?v=20261208-2">
-<link rel="stylesheet" href="assets/css/layout.css?v=20261208-2">
-<link rel="stylesheet" href="assets/css/custom.css?v=20261208-2">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261208-3">
+<link rel="stylesheet" href="assets/css/main.css?v=20261208-3">
+<link rel="stylesheet" href="assets/css/components.css?v=20261208-3">
+<link rel="stylesheet" href="assets/css/layout.css?v=20261208-3">
+<link rel="stylesheet" href="assets/css/custom.css?v=20261208-3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
 <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]" style="font-family: var(--font-body);">
 <a href="#top" class="skip-link">Skip to content</a>
@@ -180,7 +180,7 @@
         </div>
     </div>
 </section>        <!-- About section with professional details, career summary, and credentials. -->
-<section id="about" class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+<section id="about" class="screen-section section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
     <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div class="media-frame mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
             <img data-no-zoom alt="Portrait of Tahira Kalsoom at her MSc graduation" class="aspect-[4/5] w-full object-cover" sizes="(max-width: 639px) 89vw, (max-width: 1023px) 54vw, 488px" src="images/about/tahira-portrait.jpg" loading="lazy">
@@ -222,7 +222,7 @@
         </div>
     </div>
 </section>        <!-- Portfolio section displaying project cards, including the Material Research project summary. -->
-<section id="work" class="section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
+<section id="work" class="screen-section section-pad border-b border-[var(--border-color)] px-5 sm:px-8">
     <div class="mx-auto max-w-6xl">
         <div class="flex flex-col gap-5 border-b border-[var(--border-color)] pb-8 md:flex-row md:items-end md:justify-between">
             <div>
@@ -232,7 +232,7 @@
         </div>
 
         
-        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        <div class="work-grid mt-12 grid gap-6 sm:grid-cols-2">
                                     <a href="halovr.html" class="project-card group flex h-full flex-col border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--text-color)]" aria-label="Open case study: HaloVR">
                 <div class="flex items-center justify-between border-b border-[var(--border-color)] px-6 py-4">
                     <span class="font-mono text-[0.7rem] tracking-[0.16em] text-[var(--text-muted)]">01</span>
@@ -289,10 +289,13 @@
                     <span class="mt-8 inline-flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--accent-color)]">Read case study <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
             </a>
+            <!-- Empty slots: the grid is a 3 x 2 "tray". Replace one with a new project card when you add one. -->
+            <div class="tray-slot" aria-hidden="true"></div>
+            <div class="tray-slot" aria-hidden="true"></div>
                                 </div>
     </div>
 </section>        <!-- Contact section with links to email, phone, LinkedIn, and location. -->
-<section id="contact" class="section-pad contact-section px-5 sm:px-8">
+<section id="contact" class="screen-section section-pad contact-section px-5 sm:px-8">
     <div class="mx-auto max-w-6xl">
         <p class="section-kicker">Contact</p>
         <h2 class="mt-6 max-w-3xl text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[var(--text-color)] sm:text-4xl lg:text-5xl" style="font-family: var(--font-heading);">Let's work together.</h2>
@@ -349,7 +352,7 @@
             <p class="text-center sm:text-left">© 2026 Tahira Kalsoom</p>
         </div>
     </div>
-</footer>    <script src="assets/js/app.js?v=20261208-2"></script>
-    <script src="assets/js/site.js?v=20261208-2"></script>
+</footer>    <script src="assets/js/app.js?v=20261208-3"></script>
+    <script src="assets/js/site.js?v=20261208-3"></script>
 </body>
 </html>
