@@ -40,6 +40,29 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // ---------- Homepage: highlight Work / About / Contact while that section is on screen ----------
+    var sectionLinks = Array.prototype.filter.call(
+        document.querySelectorAll('.site-header nav .nav-link'),
+        function (a) { var h = a.getAttribute('href') || ''; return h.charAt(0) === '#' && h.length > 1; }
+    );
+    if (sectionLinks.length && 'IntersectionObserver' in window) {
+        var linkFor = {};
+        sectionLinks.forEach(function (a) {
+            var s = document.getElementById(a.getAttribute('href').slice(1));
+            if (s) { linkFor[s.id] = a; }
+        });
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                var link = linkFor[entry.target.id];
+                if (!link) { return; }
+                link.classList.toggle('is-current', entry.isIntersecting);
+                if (entry.isIntersecting) { link.setAttribute('aria-current', 'location'); }
+                else { link.removeAttribute('aria-current'); }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });   // a thin band across the middle of the screen
+        Object.keys(linkFor).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    }
+
     // ---------- 2. Image viewer ----------
     // Any image inside <main> that isn't already a link can be enlarged.
     var images = Array.prototype.filter.call(

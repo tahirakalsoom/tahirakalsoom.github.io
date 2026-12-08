@@ -110,7 +110,9 @@ PolyJet Printing on Swimwear (short form "PolyJet Research" in the menus).
 focus, Escape closes it; styles in `custom.css`, Escape logic in `site.js`). The old row of project links under
 the header and the vertical "Portfolio — Rev. 2026" edge label were removed at Tahira's request. The subtitle
 under her name is just "CAD Designer" (her location is in the Contact section). Hero top spacing on large
-screens is set by `.hero-top` in `custom.css`.
+screens is set by `.hero-top` in `custom.css`. On the homepage, Work / About / Contact turn blue while
+that section is in the middle of the screen (scroll highlighting in `site.js`). The footer only shows
+"© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
 
 ## Cache-busting (important)
 
