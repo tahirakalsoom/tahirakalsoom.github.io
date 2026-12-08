@@ -14,7 +14,11 @@ Tahira is a CAD designer, not a developer. When working with her:
 - A plain static website: HTML, CSS and a little JavaScript. There's no build step, no framework and no database.
 - Code is stored in Tahira's GitHub account and hosted free with **GitHub Pages**.
 - Any change pushed to the `main` branch goes live automatically within about 1–2 minutes.
-- Domain: **tahirakalsoom.com**. The `CNAME` file (once added) tells GitHub Pages to use this domain.
+- Domain: **tahirakalsoom.com**, registered at **Namecheap** (BasicDNS). Connected in Dec 2026: the `CNAME` file in
+  this repo tells GitHub Pages to use the domain. Namecheap Advanced DNS has 4 A records for `@`
+  (185.199.108.153 / .109.153 / .110.153 / .111.153) and a CNAME `www` → `tahirakalsoom.github.io`.
+  Namecheap **email forwarding** (MX records `eforward*.registrar-servers.com` + an SPF TXT record) is in use:
+  never delete those. Don't delete or rename the `CNAME` file.
 - The site was moved off SITE123 in December 2026. The design is a faithful copy of the SITE123 version, which was built with SITE123's AI builder using Tailwind CSS.
 
 ## Files
