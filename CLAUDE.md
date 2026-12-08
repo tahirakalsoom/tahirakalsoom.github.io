@@ -18,7 +18,7 @@ Tahira is a CAD designer, not a developer. When working with her:
   this repo tells GitHub Pages to use the domain. Namecheap Advanced DNS has 4 A records for `@`
   (185.199.108.153 / .109.153 / .110.153 / .111.153) and a CNAME `www` → `tahirakalsoom.github.io`.
   Namecheap **email forwarding** (MX records `eforward*.registrar-servers.com` + an SPF TXT record) is in use:
-  never delete those. Don't delete or rename the `CNAME` file.
+  never delete those. Don't delete or rename the `CNAME` file. "Enforce HTTPS" is ticked in GitHub Settings → Pages.
 - The site was moved off SITE123 in December 2026. The design is a faithful copy of the SITE123 version, which was built with SITE123's AI builder using Tailwind CSS.
 
 ## Files
