@@ -113,7 +113,12 @@ Styles are in `custom.css`.
 **Project names:** use the same names everywhere: HaloVR, Fish Pump, iPad Wall Mount, and
 PolyJet Printing on Swimwear (short form "PolyJet Research" in the menus).
 
-**Header (Dec 2026):** one row only. "Work" has a dropdown listing the projects (opens on hover or keyboard
+**Homepage hero (Dec 2026 redesign):** `<section class="hero-statement">` fills the whole screen: a very large
+two-line name ("Kalsoom" stepped in), the tagline on a CAD-style dimension line (`.hero-dim`), a faint graph-paper
+grid behind, and the three Core skills as a row along the bottom (`.hero-skills`). All styles are under
+"Homepage hero" in `custom.css` (no Tailwind classes), so it can be edited freely there.
+
+**Header (Dec 2026):** one row only, no numbers in front of Work / About / Resume / Contact. "Work" has a dropdown listing the projects (opens on hover or keyboard
 focus, Escape closes it; styles in `custom.css`, Escape logic in `site.js`). The old row of project links under
 the header and the vertical "Portfolio — Rev. 2026" edge label were removed at Tahira's request. The subtitle
 under her name is just "CAD Designer" (her location is in the Contact section). Hero top spacing on large
@@ -126,7 +131,7 @@ tighter text below 900px tall): see "Fit each homepage section on one screen" in
 gets longer, re-test at about 1280x640. The footer only shows
 "© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
 Tahira doesn't like the small "01/02/03" numbers inside boxes: they were removed from the project cards,
-Core skills boxes and contact boxes. Don't add them back to boxes (the blue numbers in the menus are fine).
+Core skills boxes and contact boxes. Don't add them back to boxes or the top menu (numbers remain only inside the Work dropdown and phone menu).
 
 ## Cache-busting (important)
 
