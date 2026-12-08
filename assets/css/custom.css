@@ -542,158 +542,143 @@ body.lightbox-open .back-to-top { display: none; }
     #about .text-base.leading-8 { font-size: 0.9rem; line-height: 1.6; }
 }
 
-/* ===== Homepage hero (Dec 2026 redesign) =====
-   Full-screen "statement" name, tagline on a CAD-style dimension line,
-   faint graph-paper grid behind, and the three core skills along the bottom. */
-.hero-statement {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-rows: 1fr auto;
+/* ===== Homepage hero (Dec 2026, centred version) =====
+   Centred name + tagline + two buttons, then three equal tiles (skill + project image).
+   Fills exactly one screen; tile images shrink on short screens. */
+.hero-centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.75rem, 5vh, 3.5rem);
     min-height: 100vh;
     min-height: 100svh;
-    padding-top: var(--header-h, 64px);
+    padding: calc(var(--header-h, 64px) + clamp(1.5rem, 4vh, 3rem)) 1.25rem clamp(1.5rem, 4vh, 3rem);
     border-bottom: 1px solid var(--border-color);
-    overflow: hidden;
 }
-/* graph-paper grid, fading out towards the edges */
-.hero-statement::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(ellipse at 40% 45%, #000 30%, transparent 78%);
-    mask-image: radial-gradient(ellipse at 40% 45%, #000 30%, transparent 78%);
-}
-.hero-statement-main {
+.hero-centered-intro {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    width: 100%;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: clamp(2rem, 6vh, 4rem) 1.25rem;
+    text-align: center;
 }
-.hero-name-block { width: fit-content; max-width: 100%; }
-.hero-big-name {
+.hero-centered-name {
     margin: 0;
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(3.6rem, min(15vw, 25vh), 14rem);
-    line-height: 0.84;
-    letter-spacing: -0.055em;
+    font-size: clamp(2.8rem, min(7.5vw, 13vh), 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
     color: var(--text-color);
 }
-.hero-big-name-line { display: block; }
-.hero-big-name-offset { padding-left: 0.85em; }
-
-/* tagline sitting on a dimension line:  |———— text ————|  */
-.hero-dim {
-    --dim: rgba(18, 18, 18, 0.45);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: clamp(1.25rem, 4vh, 2.5rem) 0 0;
-    color: var(--text-muted);
-    font-size: clamp(1rem, 1.4vw, 1.25rem);
+.hero-centered-tagline {
+    max-width: 40rem;
+    margin: clamp(0.9rem, 2.5vh, 1.5rem) 0 0;
+    text-wrap: balance;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
     line-height: 1.5;
+    color: var(--text-muted);
 }
-.hero-dim::before,
-.hero-dim::after {
-    content: "";
-    flex: 1 1 2rem;
-    min-width: 1.5rem;
-    height: 14px;
-    background:
-        linear-gradient(var(--dim), var(--dim)) center / 100% 1px no-repeat;
+.hero-centered-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
 }
-.hero-dim::before {
-    background:
-        linear-gradient(var(--dim), var(--dim)) left center / 1px 100% no-repeat,
-        linear-gradient(var(--dim), var(--dim)) center / 100% 1px no-repeat;
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 46px;
+    padding: 0 1.4rem;
+    border: 1px solid var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
 }
-.hero-dim::after {
-    background:
-        linear-gradient(var(--dim), var(--dim)) right center / 1px 100% no-repeat,
-        linear-gradient(var(--dim), var(--dim)) center / 100% 1px no-repeat;
-}
-.hero-dim span { flex: 0 1 auto; text-align: center; }
+.hero-btn-primary { background: var(--text-color); color: var(--background-color); }
+.hero-btn-primary:hover { background: var(--accent-color); border-color: var(--accent-color); }
+.hero-btn-secondary { background: transparent; color: var(--text-color); }
+.hero-btn-secondary:hover { background: var(--text-color); color: var(--background-color); }
+.hero-btn-note { text-transform: none; letter-spacing: 0.04em; opacity: 0.65; }
 
-/* core skills: a row of three along the bottom of the screen */
-.hero-skills {
+.hero-tiles {
+    display: grid;
+    gap: 1rem;
     width: 100%;
     max-width: 72rem;
     margin: 0 auto;
-    padding: 0 1.25rem clamp(1.5rem, 4vh, 2.5rem);
 }
-.hero-skills-label {
-    margin: 0 0 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-.hero-skills-row {
-    display: grid;
-    gap: 1px;
+.hero-tile {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--border-color);
-    background: var(--border-color);
-}
-.hero-skill {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.9rem;
-    row-gap: 0.4rem;
-    align-items: start;
-    padding: 1.25rem 1.4rem;
     background: var(--background-color);
     color: var(--text-color);
-    transition: background-color 250ms ease;
+    transition: border-color 250ms ease, transform 250ms ease;
 }
-.hero-skill > i {
-    grid-row: span 2;
-    margin-top: 0.3rem;
-    color: var(--accent-color);
-    font-size: 1.05rem;
+.hero-tile-media {
+    display: block;
+    height: clamp(130px, 26vh, 280px);
+    background: var(--tile-bg, var(--surface-color));   /* set per tile to match the photo's background */
+    overflow: hidden;
 }
-.hero-skill-name {
+.hero-tile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: var(--tile-fit, cover);   /* cover = fill the tile; contain = show the whole image */
+    padding: var(--tile-pad, 0);
+    object-position: var(--tile-focus, center);
+    transition: transform 400ms ease;
+}
+.hero-tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.15rem 1.1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+.hero-tile-skill {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.25;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
 }
-.hero-skill-eg {
+.hero-tile-eg {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--text-muted);
     transition: color 250ms ease;
 }
-.hero-skill-eg i { font-size: 0.65rem; transition: transform 250ms ease; }
-.hero-skill:hover { background: var(--surface-color); }
-.hero-skill:hover .hero-skill-eg { color: var(--accent-color); }
-.hero-skill:hover .hero-skill-eg i { transform: translateX(0.25rem); }
+.hero-tile-eg i { font-size: 0.62rem; transition: transform 250ms ease; }
+.hero-tile:hover { border-color: var(--text-color); }
+.hero-tile:hover .hero-tile-media img { transform: scale(1.04); }
+.hero-tile:hover .hero-tile-eg { color: var(--accent-color); }
+.hero-tile:hover .hero-tile-eg i { transform: translateX(0.25rem); }
 
 @media (min-width: 640px) {
-    .hero-statement-main,
-    .hero-skills { padding-left: 2rem; padding-right: 2rem; }
+    .hero-centered { padding-left: 2rem; padding-right: 2rem; }
 }
-@media (min-width: 900px) {
-    .hero-skills-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+    .hero-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 }
-@media (max-width: 639px) {
-    .hero-big-name { font-size: clamp(3.4rem, 19vw, 6rem); }
-    .hero-big-name-offset { padding-left: 0.6em; }
-    .hero-dim { gap: 0.6rem; }
+/* phones: tiles in a row of three would be too small, so stack them smaller */
+@media (max-width: 767px) {
+    .hero-centered { min-height: 0; }
+    .hero-tile { flex-direction: row; }
+    .hero-tile-media { width: 38%; height: auto; min-height: 96px; flex-shrink: 0; }
+    .hero-tile-text { border-top: 0; border-left: 1px solid var(--border-color); justify-content: center; text-align: left; }
+    .hero-tile-eg { justify-content: flex-start; }
 }
 
 /* Menu numbers removed (Dec 2026): keep "Work ⌄" level with the other links */

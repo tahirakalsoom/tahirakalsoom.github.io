@@ -113,10 +113,13 @@ Styles are in `custom.css`.
 **Project names:** use the same names everywhere: HaloVR, Fish Pump, iPad Wall Mount, and
 PolyJet Printing on Swimwear (short form "PolyJet Research" in the menus).
 
-**Homepage hero (Dec 2026 redesign):** `<section class="hero-statement">` fills the whole screen: a very large
-two-line name ("Kalsoom" stepped in), the tagline on a CAD-style dimension line (`.hero-dim`), a faint graph-paper
-grid behind, and the three Core skills as a row along the bottom (`.hero-skills`). All styles are under
-"Homepage hero" in `custom.css` (no Tailwind classes), so it can be edited freely there.
+**Homepage hero (Dec 2026, centred version):** `<section class="hero-centered">` fills exactly one screen:
+centred name on one line, the tagline, two buttons ("View my work" and "Download CV"), and three equal tiles
+along the bottom (`.hero-tile`): each pairs a core skill with a project image and links to that case study.
+Each tile's image background/fit is set inline (`--tile-bg`, `--tile-fit`, `--tile-pad`) so the photo's
+own background blends into the tile. Styles are under "Homepage hero" in `custom.css` (no Tailwind classes).
+Tahira rejected an earlier "statement" version (giant stepped name, graph-paper grid, dimension line) as too
+gimmicky and lopsided. Keep the homepage calm, symmetrical and image-led.
 
 **Header (Dec 2026):** one row only, no numbers in front of Work / About / Resume / Contact. "Work" has a dropdown listing the projects (opens on hover or keyboard
 focus, Escape closes it; styles in `custom.css`, Escape logic in `site.js`). The old row of project links under
