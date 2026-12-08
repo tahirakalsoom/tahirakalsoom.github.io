@@ -103,8 +103,12 @@ and links to PDFs say the file size. Re-check with an accessibility checker (e.g
 **Research paper:** `files/material-research-paper.pdf` was compressed from 19 MB to 1.8 MB. The page shows a
 cover image (`images/material-research/research-paper-cover.jpg`) linking to it, not an embedded PDF.
 
-**Next-project links:** each case study ends with a "Next project" link (HaloVR → Fish Pump →
-iPad Wall Mount → PolyJet → HaloVR). If you add a project, update this chain. Styles are in `custom.css`.
+**Project order (Tahira's choice):** 01 HaloVR, 02 PolyJet, 03 Fish Pump, 04 iPad Wall Mount. Use this order in
+the Work grid, the Work dropdown and the phone menu on every page.
+
+**Next-project links:** each case study ends with a "Next project" link following the same order (HaloVR →
+PolyJet → Fish Pump → iPad Wall Mount → HaloVR). If you add or reorder projects, update this chain.
+Styles are in `custom.css`.
 
 **Project names:** use the same names everywhere: HaloVR, Fish Pump, iPad Wall Mount, and
 PolyJet Printing on Swimwear (short form "PolyJet Research" in the menus).
