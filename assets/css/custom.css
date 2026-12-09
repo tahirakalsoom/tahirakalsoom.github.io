@@ -469,13 +469,17 @@ body.lightbox-open .back-to-top { display: none; }
 }
 .nav-dropdown-link:first-child { border-top: 0; }
 .nav-dropdown-link:hover { background: var(--surface-color); }
+.nav-dropdown-link:hover .nav-dropdown-num,
+.nav-dropdown-link:focus-visible .nav-dropdown-num,
+.nav-dropdown-link[aria-current="page"] .nav-dropdown-num,
 .nav-dropdown-link:hover .nav-dropdown-name,
 .nav-dropdown-link[aria-current="page"] .nav-dropdown-name { color: var(--accent-color); }
 .nav-dropdown-num {
     font-family: var(--font-mono);
     font-size: 0.66rem;
     letter-spacing: 0.12em;
-    color: var(--accent-color);
+    color: var(--text-muted);
+    transition: color 200ms ease;
 }
 .nav-dropdown-text { display: flex; flex-direction: column; gap: 0.2rem; }
 .nav-dropdown-name {
