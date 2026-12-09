@@ -150,7 +150,8 @@ tighter text below 900px tall): see "Fit each homepage section on one screen" in
 gets longer, re-test at about 1280x640. The footer only shows
 "© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
 Tahira doesn't like the small "01/02/03" numbers inside boxes: they were removed from the project cards,
-Core skills boxes and contact boxes. Don't add them back to boxes or the top menu (numbers remain only inside the Work dropdown and phone menu).
+Core skills boxes and contact boxes. The square brackets around section labels ("[ About ]") are the same colour
+as the label text, not blue (her request). Don't add them back to boxes or the top menu (numbers remain only inside the Work dropdown and phone menu).
 
 ## Cache-busting (important)
 

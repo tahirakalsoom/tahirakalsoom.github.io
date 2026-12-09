@@ -99,12 +99,12 @@
 
 .section-kicker::before {
     content: "[";
-    color: var(--accent-color);
+    color: inherit;
 }
 
 .section-kicker::after {
     content: "]";
-    color: var(--accent-color);
+    color: inherit;
 }
 
 .hero-name {
