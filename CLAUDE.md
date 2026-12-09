@@ -142,7 +142,9 @@ screens is set by `.hero-top` in `custom.css`. On the homepage, Work / About / C
 that section is in the middle of the screen (scroll highlighting in `site.js`). The About, Work and Contact
 sections have `screen-section` (each fills at least one screen), and `site.js` sets `--header-h` to the real
 header height so menu clicks line each section up exactly under the header with no stray divider line.
-The About section is tuned to fit on one screen even in short laptop windows (photo capped to screen height,
+The About section (Dec 2026 rewrite) is photo + headline "I design parts that are lighter, printable and made to fit."
++ three short paragraphs, no boxes. Tahira doesn't want her name repeated as the heading, and doesn't want her
+bachelor's degree or hospital internships mentioned there. It is tuned to fit on one screen even in short laptop windows (photo capped to screen height,
 tighter text below 900px tall): see "Fit each homepage section on one screen" in `custom.css`. If About text
 gets longer, re-test at about 1280x640. The footer only shows
 "© 2026 Tahira Kalsoom" (the "Rev. 2026 — All rights reserved" text was removed at her request).
@@ -175,6 +177,5 @@ Links to other pages are relative (`halovr.html`), so the site works both on tah
 - Move to a proper Tailwind build so any class works.
 - Bigger content improvements suggested in Dec 2026 (need input from Tahira): add engineering numbers to
   case studies (mass, % material saved, loads, safety factors, tolerances, scan accuracy), full-size
-  drawing PDFs with GD&T, a design-for-manufacturing project, highlight her biomedical engineering
-  background, a clearer role-focused headline, a stronger resume summary, a source for the
+  drawing PDFs with GD&T, a design-for-manufacturing project, a stronger resume summary, a source for the
   "33 grams = 11 minutes" claim on HaloVR, and softening "nobody had printed on swimwear".
