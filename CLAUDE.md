@@ -142,7 +142,8 @@ screens is set by `.hero-top` in `custom.css`. On the homepage, Work / About / C
 that section is in the middle of the screen (scroll highlighting in `site.js`). The About, Work and Contact
 sections have `screen-section` (each fills at least one screen), and `site.js` sets `--header-h` to the real
 header height so menu clicks line each section up exactly under the header with no stray divider line.
-The About section (Dec 2026 rewrite) is photo + headline "I design parts that are lighter, printable and made to fit."
+The About section (Dec 2026 rewrite) is photo + headline "I like designing parts that are lighter, printable and made to fit."
+(Tahira is junior and doesn't want to sound cocky: avoid absolutes like "every" and guarantee-style claims)
 + three short paragraphs, no boxes. Tahira doesn't want her name repeated as the heading, and doesn't want her
 bachelor's degree or hospital internships mentioned there. It is tuned to fit on one screen even in short laptop windows (photo capped to screen height,
 tighter text below 900px tall): see "Fit each homepage section on one screen" in `custom.css`. If About text
